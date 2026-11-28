@@ -19,6 +19,10 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 .touch #keys,.touch #meta kbd{display:none}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:6;font-size:clamp(22px,4vw,44px);font-weight:800;padding:14px 26px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;max-width:90vw}
 #toast.on{opacity:1}
+#remote{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);cursor:pointer}#remote.hide{display:none}
+#remote .rbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;text-align:center;max-width:min(360px,90vw)}#remote p{margin:6px 0;font-size:14px}
+#remqr{width:220px;height:220px;margin:12px auto;background:#fff;border-radius:10px;overflow:hidden;color:#000;display:flex;align-items:center;justify-content:center;font-size:13px}#remqr svg{width:100%;height:100%;display:block}
+#remurl{color:var(--ink);word-break:break-all}#remcode{font:700 20px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--accent)}
 #pad button.on{border-color:var(--accent);color:var(--accent)}
 #lmh{display:flex;gap:4px;height:34px;align-items:flex-end;margin-top:8px}#lmh i{flex:1;background:#ff3d7f;border-radius:3px;height:0;transition:height .05s}#lmh i:nth-child(2){background:#ffb340}#lmh i:nth-child(3){background:#4ea1ff}.small2{font-size:11px;color:var(--muted);margin-top:2px}
 #meta{margin-top:4px;font-variant-numeric:tabular-nums}#beatdot{color:#444;transition:color .08s}
@@ -80,10 +84,11 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
 </div></div>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
+<div id="remote" class="hide"><div class="rbox"><b>📱 Phone remote</b><div id="remqr"></div><p>Scan with your phone camera, or open<br><span id="remurl"></span></p><p>Code <span id="remcode"></span></p><p id="remstat">Starting…</p><small>Tap here or press R to close</small></div></div>
 <div id="hud" class="hide"><div id="name">—</div>
-<div id="keys"><kbd>Space</kbd> next · <kbd>A</kbd> auto: <span id="auto">on</span> · <kbd>K</kbd> kick FX: <span id="kv">2</span> · <kbd>S</kbd> strobe: <span id="sv">off</span> · <kbd>↑↓</kbd> gain <span id="gainv">1.0</span>× · <kbd>L</kbd> keep ★ · <kbd>C</kbd>/<kbd>P</kbd>/<kbd>O</kbd> more colour/punch/motion (⇧ less) · <kbd>E</kbd> copy feedback · <kbd>M</kbd> favs only · <kbd>V</kbd> voice · <kbd>B</kbd> bin · <kbd>Q</kbd> quality: <span id="qv">high</span> · <kbd>T</kbd> studio · <kbd>F</kbd> fullscreen · <kbd>H</kbd> hide</div>
+<div id="keys"><kbd>Space</kbd> next · <kbd>A</kbd> auto: <span id="auto">on</span> · <kbd>K</kbd> kick FX: <span id="kv">2</span> · <kbd>S</kbd> strobe: <span id="sv">off</span> · <kbd>↑↓</kbd> gain <span id="gainv">1.0</span>× · <kbd>L</kbd> keep ★ · <kbd>C</kbd>/<kbd>P</kbd>/<kbd>O</kbd> more colour/punch/motion (⇧ less) · <kbd>E</kbd> copy feedback · <kbd>M</kbd> favs only · <kbd>V</kbd> voice · <kbd>B</kbd> bin · <kbd>Q</kbd> quality: <span id="qv">high</span> · <kbd>T</kbd> studio · <kbd>R</kbd> phone remote · <kbd>F</kbd> fullscreen · <kbd>H</kbd> hide</div>
 <div id="meta"><span id="beatdot">●</span> <span id="bpm">— BPM</span> · <span id="phase">listening</span> · <span id="lock">searching</span> · <kbd>[</kbd><kbd>]</kbd> sync <span id="ofs">+70</span>ms · <span id="fps"></span></div>
-<div id="pad"><button data-k="l">Keep ★</button><button data-k="m" id="favbtn">Favs only</button><button data-k="v" id="voicebtn">Voice 🎙</button><button data-k="e">Copy feedback</button><button data-k=" ">Next ▶</button><button data-k="b">Bin 🗑</button><button data-k="k">Kick FX</button><button data-k="q">Quality</button><button data-k="[">Sync −</button><button data-k="]">Sync +</button><button data-k="s">Strobe</button><button data-k="d">Drop!</button><button data-k="a">Auto</button><button data-k="t" id="stbtn">Studio 🎨</button><button data-k="f" id="fsbtn">Full screen</button></div>
+<div id="pad"><button data-k="l">Keep ★</button><button data-k="m" id="favbtn">Favs only</button><button data-k="v" id="voicebtn">Voice 🎙</button><button data-k="e">Copy feedback</button><button data-k=" ">Next ▶</button><button data-k="b">Bin 🗑</button><button data-k="k">Kick FX</button><button data-k="q">Quality</button><button data-k="[">Sync −</button><button data-k="]">Sync +</button><button data-k="s">Strobe</button><button data-k="d">Drop!</button><button data-k="a">Auto</button><button data-k="r" id="rembtn">Phone 📱</button><button data-k="t" id="stbtn">Studio 🎨</button><button data-k="f" id="fsbtn">Full screen</button></div>
 <div id="lmh"><i></i><i></i><i></i></div><div class="small2">bass · mids · treble</div><div id="level"><i></i></div></div>
 <div id="studio" class="hide">
   <div class="sthead"><b>Studio</b><span class="small2">make your own looks</span><button id="stclose" aria-label="Close Studio">✕</button></div>
@@ -137,11 +142,11 @@ const SEED={favs:['suksma - uninitialized variabowl (hydroponic chronic)'],
 let favs=[],allNames=[],favsOnly=false,prevName=null,switchedAt=0,toastT;
 try{const bin=JSON.parse(localStorage.getItem('vizBin')||'[]');favs=[...new Set([...JSON.parse(localStorage.getItem('vizFav')||'[]'),...SEED.favs])].filter(n=>!bin.includes(n))}catch(e){favs=SEED.favs.slice()}
 function saveFavs(){try{localStorage.setItem('vizFav',JSON.stringify(favs))}catch(e){}}
-function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1600)}
+function toast(m){if(phoneCmd){phoneMsg=m;return}const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1600)}
 function showName(){const n=names[idx];if(!n)return;const s=scores[n]||0;$('name').textContent=(favs.includes(n)?'★ ':'')+n+'  ('+(idx+1)+'/'+names.length+(s?' · score '+(s>0?'+':'')+s.toFixed(1):'')+')'}
 function load(i,blend=2){if(!names.length)return;prevName=names[idx];const now=performance.now();
   if(prevName&&lookStart){const dwell=(now-lookStart)/1000;if(manualSkip&&dwell<10)nudge(prevName,-1);else if(!manualSkip&&dwell>25)nudge(prevName,0.3)}
-  manualSkip=false;lookStart=now;switchedAt=now;idx=(i+names.length)%names.length;viz.loadPreset(presets[names[idx]],blend);plays[names[idx]]=(plays[names[idx]]||0)+1;showName();beatsSinceSwitch=0;flashHud(true)}
+  manualSkip=false;lookStart=now;switchedAt=now;idx=(i+names.length)%names.length;viz.loadPreset(presets[names[idx]],blend);plays[names[idx]]=(plays[names[idx]]||0)+1;showName();beatsSinceSwitch=0;flashHud(true);remoteState()}
 // ---- learning: every look earns a score from what you do and say ----
 let scores={...SEED.scores},plays={},gains={...SEED.gains},manualSkip=false,lookStart=0;
 try{scores=Object.assign({...SEED.scores},JSON.parse(localStorage.getItem('vizScore')||'{}'));plays=JSON.parse(localStorage.getItem('vizPlays')||'{}');Object.assign(gains,JSON.parse(localStorage.getItem('vizGains')||'{}'))}catch(e){}
@@ -203,7 +208,8 @@ function toggleVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRec
   rec.onend=()=>{if(voiceOn)setTimeout(()=>{try{rec.start()}catch(e){}},250)};
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceOn=false;$('voicebtn').classList.remove('on');toast('Voice blocked — allow the mic')}};
   try{rec.start();voiceOn=true;$('voicebtn').classList.add('on');toast('🎙 Listening — "keep that one", "that\'s sick", "more colour"…')}catch(e){toast('Voice failed to start')}}
-function flashHud(mini){if(hudHidden)return;if(touch&&!hud.classList.contains('hide'))return;
+function flashHud(mini){if(hudHidden||(phoneCmd&&!mini))return; // phone changes show on the phone, not the TV
+ if(touch&&!hud.classList.contains('hide'))return;
   if(!mini)hud.classList.remove('mini');else if(hud.classList.contains('hide'))hud.classList.add('mini'); // look changes show just the name; the full panel stays for hover, tap and settings keys
   hud.classList.remove('hide');clearTimeout(hudTimer);if(!hudHover)hudTimer=setTimeout(()=>{if(!hudHover)hud.classList.add('hide')},mini?2500:3500)}
 function unlockAudio(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running'){try{const p=ctx.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}}} // iPhones only start audio from inside a tap
@@ -218,7 +224,7 @@ function init(){unlockAudio();
   let bin=[];try{bin=JSON.parse(localStorage.getItem('vizBin')||'[]')}catch(e){}
   for(const n of Object.keys(presets))if(scores[n]===undefined&&SEED.authors.some(a=>n.startsWith(a+' - ')))scores[n]=1;
   allNames=shuffle(Object.keys(presets).filter(n=>!bin.includes(n)));names=allNames.slice();load(0,0);
-  $('start').style.display='none';keepAwake();requestAnimationFrame(loop);return true}
+  $('start').style.display='none';keepAwake();requestAnimationFrame(loop);remoteBoot();return true}
 
 // ---- analysis state ----
 const freq=new Float32Array(512),td=new Float32Array(1024);
@@ -369,6 +375,8 @@ addEventListener('keydown',e=>{if(!viz||(e.target&&e.target.matches&&e.target.ma
   else if(k==='arrowup'||k==='arrowdown'){inGain.gain.value=Math.max(.2,Math.min(8,inGain.gain.value*(k==='arrowup'?1.25:.8)));$('gainv').textContent=inGain.gain.value.toFixed(1);flashHud();e.preventDefault()}
   else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
   else if(k==='t'){if(typeof ST!=='undefined')ST.toggle()}
+  else if(k==='r'){remoteCard()}
+  else if(k==='escape'&&remCardOpen){remoteCard(false)}
   else if(k==='h'){hudHidden=!hudHidden;hud.classList.toggle('hide',hudHidden);if(!hudHidden)flashHud()}});
 if(touch)document.body.classList.add('touch');$('qv').textContent=QUAL[qi].n;
 if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){$('sys').style.display='none';$('yt').style.display='none'}
@@ -420,6 +428,38 @@ function nearHud(x,y){const r=hud.getBoundingClientRect(),m=40;return x>=r.left-
 function setHover(on){if(on===hudHover)return;hudHover=on;clearTimeout(hudTimer);if(on)hud.classList.remove('hide','mini');else hudTimer=setTimeout(()=>{if(!hudHover)hud.classList.add('hide')},400)}
 addEventListener('mousemove',e=>{if(viz&&!touch&&!hudHidden)setHover(nearHud(e.clientX,e.clientY))});
 document.documentElement.addEventListener('mouseleave',()=>{if(!touch)setHover(false)});
+// ---- phone remote: the phone sends key presses over a direct WebRTC link (PeerJS) and gets the state back ----
+const REM_ALPHA='abcdefghjkmnpqrstuvwxyz23456789',REM_KEYS=new Set([' ','arrowleft','a','k','s','d','b','l','m','c','p','o','q','[',']','arrowup','arrowdown','h']);
+let remPeer=null,remConns=new Set(),remCode='',remWanted=false,remStarting=false,remCardOpen=false,phoneCmd=false,phoneMsg='';
+function remId(){if(remCode)return remCode;try{remCode=localStorage.getItem('vizRemote')||''}catch(e){}
+  if(!/^[a-z0-9]{5}$/.test(remCode)){remCode='';for(let i=0;i<5;i++)remCode+=REM_ALPHA[Math.floor(Math.random()*REM_ALPHA.length)];try{localStorage.setItem('vizRemote',remCode)}catch(e){}}return remCode}
+function remURL(){return(/^https?:$/.test(location.protocol)?new URL('remote.html',location.href).href:'https://jondik14.github.io/visuals-/remote.html')+'#'+remId()}
+function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function remStatus(m){$('remstat').textContent=m}
+async function remoteStart(){remWanted=true;if(remStarting||(remPeer&&!remPeer.destroyed))return;remStarting=true;
+  try{if(!window.Peer)await loadJS('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js')}catch(e){remStarting=false;remStatus('Couldn\'t load the phone link. Check the internet.');return}
+  remStarting=false;try{localStorage.setItem('vizRemoteOn','1')}catch(e){}
+  const pr=remPeer=new Peer('decksviz-'+remId(),{debug:0});
+  pr.on('open',()=>remStatus(remConns.size?'✅ Phone connected':'Waiting for your phone…'));
+  pr.on('connection',c=>{c.on('open',()=>{remConns.add(c);remStatus('✅ Phone connected');if(remCardOpen)setTimeout(()=>remoteCard(false),1500);remoteState()});
+    c.on('data',remoteCmd);c.on('close',()=>remConns.delete(c));c.on('error',()=>remConns.delete(c))});
+  pr.on('error',e=>{if(['unavailable-id','server-error','invalid-id'].includes(e.type)){remStatus('Connecting…');try{pr.destroy()}catch(_){}}})} // an old tab can hold the code for a few seconds; the watchdog tries again
+setInterval(()=>{if(!remWanted||remStarting)return;if(!remPeer||remPeer.destroyed){remPeer=null;remoteStart()}else if(remPeer.disconnected)try{remPeer.reconnect()}catch(e){}},5000);
+function remoteBoot(){let on=false;try{on=localStorage.getItem('vizRemoteOn')==='1'}catch(e){}if(on)remoteStart()} // after a reload the phone finds the same code again
+function remoteCmd(d){if(!d||typeof d!=='object'||!viz)return;
+  if(d.t==='key'&&REM_KEYS.has(String(d.k).toLowerCase())){phoneCmd=true;phoneMsg='';try{window.dispatchEvent(new KeyboardEvent('keydown',{key:String(d.k),shiftKey:!!d.shift}))}finally{phoneCmd=false}}
+  remoteState()}
+function remoteState(){if(!remConns.size)return;const n=names&&names[idx]||'';
+  const s={t:'state',name:n,fav:!!n&&favs.includes(n),auto,strobe,kick:kickLvl,gain:inGain?+inGain.gain.value.toFixed(1):1,favsOnly,q:QUAL[qi].n,ofs:offset,
+    colour:+gains.colour.toFixed(1),punch:+gains.punch.toFixed(1),motion:+gains.motion.toFixed(1),labels:!hudHidden,msg:phoneMsg};phoneMsg='';
+  for(const c of remConns)try{if(c.open)c.send(s)}catch(e){}}
+async function remQR(url){const box=$('remqr');if(box.dataset.url===url)return;
+  try{if(!window.qrcode)await loadJS('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=qrcode(0,'M');q.addData(url);q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true});box.dataset.url=url}
+  catch(e){box.textContent='QR code needs internet. Type the address below.'}}
+function remoteCard(show=!remCardOpen){remCardOpen=show;$('remote').classList.toggle('hide',!show);if(!show)return;
+  const url=remURL();$('remurl').textContent=url.replace(/^https?:\/\//,'');$('remcode').textContent=remId().toUpperCase();
+  if(!remConns.size)remStatus('Starting…');remQR(url);remoteStart()}
+$('remote').addEventListener('click',()=>remoteCard(false));
 </script>
 <script id="studio-js">
 // ===== Studio: build your own looks on top of the MilkDrop visuals =====

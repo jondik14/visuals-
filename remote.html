@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Visuals Remote">
+<title>Visuals Remote</title>
+<style>
+:root{--bg:#0c0c10;--ink:#f1f0ec;--muted:#9a99a6;--accent:#ff3d7f;--card:#16161c;--line:#2c2c36;--ok:#3ddc84;--wait:#ffb340}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+main{max-width:480px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+#dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}#dot.on{background:var(--ok)}#dot.wait{background:var(--wait)}
+#stat{flex:1}#codev{font-family:ui-monospace,Menlo,monospace;letter-spacing:.1em}
+#look{font-weight:700;font-size:15px;margin:12px 0 4px;min-height:40px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#msg{font-size:13px;color:var(--accent);min-height:18px;margin-bottom:6px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;font-size:15px;font-weight:600;cursor:pointer;min-height:54px;transition:transform .06s}
+button:active{transform:scale(.96);background:#22222b}
+button.on{border-color:var(--accent);color:var(--accent)}
+button small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}button.on small{color:inherit}
+#next{width:100%;min-height:104px;font-size:28px;font-weight:800;background:var(--accent);color:#0c0c10;border:0}
+#next:active{background:#ff6a9c}
+.row{display:grid;gap:8px;margin-top:8px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 0;font-weight:600}
+.tune{display:grid;grid-template-columns:1fr 58px 64px 58px;gap:8px;align-items:center;margin-top:8px}
+.tune span{font-size:15px}.tune output{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.tune button{min-height:50px;padding:0;font-size:24px;font-weight:500}
+#pad.off button{opacity:.45}
+#pair p{color:var(--muted);line-height:1.5}
+#pair input{width:100%;font:700 28px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center;text-transform:uppercase;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0}
+#pair button{width:100%;background:var(--accent);color:#0c0c10;border:0;font-weight:800}
+.foot{margin-top:24px;text-align:center;font-size:12px;color:var(--muted)}.foot a{color:var(--muted)}
+</style>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<main>
+<header><span id="dot"></span><span id="stat">Starting…</span><span id="codev"></span></header>
+
+<section id="pair" hidden>
+  <h1 style="font-size:24px;margin:18px 0 6px">Visuals remote</h1>
+  <p>On the laptop, press <b>R</b> or tap <b>Phone 📱</b>. Scan the QR code, or type the 5-letter code here.</p>
+  <input id="codein" maxlength="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Code from the laptop">
+  <button id="pairgo">Connect</button>
+</section>
+
+<section id="pad" class="off" hidden>
+  <div id="look">—</div>
+  <div id="msg"></div>
+  <button id="next" data-k=" ">Next ▶</button>
+  <div class="row c3">
+    <button data-k="ArrowLeft">◀ Back</button>
+    <button data-k="l" id="b-fav">Keep ★</button>
+    <button data-k="b">Bin 🗑</button>
+  </div>
+  <div class="row c2">
+    <button data-k="d">Drop! 💥</button>
+    <button data-k="s" id="b-strobe">Strobe<small id="v-strobe">off</small></button>
+  </div>
+
+  <h2>Changing looks</h2>
+  <div class="row c2">
+    <button data-k="a" id="b-auto">Auto change<small id="v-auto">on</small></button>
+    <button data-k="m" id="b-favs">Favourites only<small id="v-favs">off</small></button>
+  </div>
+
+  <h2>Taste</h2>
+  <div class="tune"><span>Colour</span><button data-k="c" data-shift="1" aria-label="Less colour">−</button><output id="v-colour">—</output><button data-k="c" aria-label="More colour">+</button></div>
+  <div class="tune"><span>Punch</span><button data-k="p" data-shift="1" aria-label="Less punch">−</button><output id="v-punch">—</output><button data-k="p" aria-label="More punch">+</button></div>
+  <div class="tune"><span>Movement</span><button data-k="o" data-shift="1" aria-label="Less movement">−</button><output id="v-motion">—</output><button data-k="o" aria-label="More movement">+</button></div>
+  <div class="row c2">
+    <button data-k="k">Kick FX<small id="v-kick">2 of 3</small></button>
+    <button data-k="q">Quality<small id="v-q">high</small></button>
+  </div>
+
+  <h2>Sound</h2>
+  <div class="tune"><span>Sensitivity</span><button data-k="ArrowDown" aria-label="Less sensitive">−</button><output id="v-gain">—</output><button data-k="ArrowUp" aria-label="More sensitive">+</button></div>
+  <div class="tune"><span>Beat sync</span><button data-k="[" aria-label="Sync earlier">−</button><output id="v-ofs">—</output><button data-k="]" aria-label="Sync later">+</button></div>
+
+  <h2>TV</h2>
+  <div class="row c2">
+    <button data-k="h" id="b-labels">Name tags on TV<small id="v-labels">on</small></button>
+  </div>
+  <div class="foot"><a href="#" id="change">Use a different code</a></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let code=(location.hash.slice(1)||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+if(!code)try{code=localStorage.getItem('vizRemoteCode')||''}catch(e){}
+let peer=null,conn=null,timer=null,msgT=null;
+
+function status(t,cls){$('stat').textContent=t;$('dot').className=cls||''}
+function setOn(on){$('pad').classList.toggle('off',!on)}
+function showPair(){$('pad').hidden=true;$('pair').hidden=false;$('codev').textContent='';status('Not paired');$('codein').value=code;$('codein').focus()}
+
+function connect(){clearTimeout(timer);if(!code)return showPair();
+  $('pair').hidden=true;$('pad').hidden=false;$('codev').textContent=code.toUpperCase();
+  if(conn&&conn.open)return;
+  if(!window.Peer){status('Couldn\'t load. Check your internet and reload.');return}
+  if(!peer||peer.destroyed){status('Connecting…','wait');peer=new Peer({debug:0});peer.on('open',dial);peer.on('error',onErr);peer.on('disconnected',retry);retry();return}
+  if(peer.disconnected){try{peer.reconnect()}catch(e){}retry();return}
+  if(peer.open)dial();else retry()}
+
+function dial(){if(conn&&conn.open)return;if(conn)try{conn.close()}catch(e){}
+  const c=conn=peer.connect('decksviz-'+code,{reliable:true});
+  c.on('open',()=>{if(c!==conn)return;status('Connected','on');setOn(true);c.send({t:'hello'})});
+  c.on('data',d=>{if(c===conn&&d&&d.t==='state')render(d)});
+  c.on('close',()=>{if(c!==conn)return;setOn(false);status('Lost the link. Reconnecting…','wait');retry()});
+  c.on('error',()=>{if(c===conn)retry()});
+  retry()} // if it never opens, try again
+
+function onErr(e){
+  if(e.type==='peer-unavailable')status('Can\'t find the visuals. On the laptop, press R once.','wait');
+  else if(e.type==='browser-incompatible'){status('This browser can\'t connect. Try Chrome or Safari.');return}
+  else status('Connection problem. Retrying…','wait');
+  retry()}
+function retry(){clearTimeout(timer);timer=setTimeout(()=>{if(!conn||!conn.open)connect()},4000)}
+
+function send(k,shift){
+  if(!conn||!conn.open){status('Not connected yet. Retrying…','wait');connect();return}
+  conn.send({t:'key',k,shift:!!shift});if(navigator.vibrate)navigator.vibrate(8)}
+
+const x=v=>v==null?'—':v.toFixed(1)+'×';
+function tog(id,on,txt){$('b-'+id).classList.toggle('on',!!on);$('v-'+id).textContent=txt||(on?'on':'off')}
+function render(s){
+  $('look').textContent=(s.fav?'★ ':'')+(s.name||'—');
+  tog('auto',s.auto);tog('favs',s.favsOnly);tog('strobe',s.strobe);tog('labels',s.labels);
+  $('b-fav').classList.toggle('on',!!s.fav);
+  $('v-colour').textContent=x(s.colour);$('v-punch').textContent=x(s.punch);$('v-motion').textContent=x(s.motion);
+  $('v-gain').textContent=x(s.gain);$('v-ofs').textContent=(s.ofs>=0?'+':'')+s.ofs+' ms';
+  $('v-kick').textContent=s.kick?s.kick+' of 3':'off';$('v-q').textContent=s.q;
+  if(s.msg){$('msg').textContent=s.msg;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').textContent='',2500)}}
+
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)send(b.dataset.k,b.dataset.shift)});
+$('pairgo').onclick=()=>{const v=$('codein').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(v.length!==5){status('The code has 5 letters and numbers.');return}
+  code=v;try{localStorage.setItem('vizRemoteCode',code)}catch(e){}history.replaceState(null,'','#'+code);if(conn)try{conn.close()}catch(e){}conn=null;connect()};
+$('codein').addEventListener('keydown',e=>{if(e.key==='Enter')$('pairgo').click()});
+$('change').onclick=e=>{e.preventDefault();clearTimeout(timer);if(conn)try{conn.close()}catch(_){}conn=null;setOn(false);showPair()};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1).toLowerCase().replace(/[^a-z0-9]/g,'');if(v&&v!==code){code=v;if(conn)try{conn.close()}catch(e){}conn=null;connect()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&code&&(!conn||!conn.open))connect()}); // phones drop the link when the screen locks
+if(code){try{localStorage.setItem('vizRemoteCode',code)}catch(e){}}
+connect();
+</script>
+</body>
+</html>
