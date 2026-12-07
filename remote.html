@@ -69,6 +69,12 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
     <button data-k="m" id="b-favs">Favourites only<small id="v-favs">off</small></button>
   </div>
 
+  <h2>AI pictures</h2>
+  <div class="row c2">
+    <button data-k="i" id="b-ai">AI pictures<small id="v-ai">off</small></button>
+    <button data-k="n">New picture ⏭</button>
+  </div>
+
   <h2>Taste</h2>
   <div class="tune"><span>Colour</span><button data-k="c" data-shift="1" aria-label="Less colour">−</button><output id="v-colour">—</output><button data-k="c" aria-label="More colour">+</button></div>
   <div class="tune"><span>Punch</span><button data-k="p" data-shift="1" aria-label="Less punch">−</button><output id="v-punch">—</output><button data-k="p" aria-label="More punch">+</button></div>
@@ -130,7 +136,7 @@ const x=v=>v==null?'—':v.toFixed(1)+'×';
 function tog(id,on,txt){$('b-'+id).classList.toggle('on',!!on);$('v-'+id).textContent=txt||(on?'on':'off')}
 function render(s){
   $('look').textContent=(s.fav?'★ ':'')+(s.name||'—');
-  tog('auto',s.auto);tog('favs',s.favsOnly);tog('strobe',s.strobe);tog('labels',s.labels);
+  tog('auto',s.auto);tog('ai',s.ai);tog('favs',s.favsOnly);tog('strobe',s.strobe);tog('labels',s.labels);
   $('b-fav').classList.toggle('on',!!s.fav);
   $('v-colour').textContent=x(s.colour);$('v-punch').textContent=x(s.punch);$('v-motion').textContent=x(s.motion);
   $('v-gain').textContent=x(s.gain);$('v-ofs').textContent=(s.ofs>=0?'+':'')+s.ofs+' ms';
