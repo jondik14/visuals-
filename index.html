@@ -41,6 +41,7 @@ small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight
 #keys{color:var(--muted);margin-top:4px}
 #level{height:4px;background:#222;border-radius:3px;margin-top:8px;overflow:hidden}#level i{display:block;height:100%;width:0;background:var(--accent)}
 #err{color:#ff8080;font-size:13px;min-height:18px}
+#notab,#appline{display:none;font-size:13px;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#16161c}#notab a,#appline a{color:var(--accent)}
 #indev{display:none;width:100%;font:inherit;font-size:14px;background:#16161c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;margin:-4px 0 6px}
 #touchhelp{display:none}.touch #touchhelp{display:block}.touch #keyhelp{display:none}
 kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
@@ -81,10 +82,12 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
   <button class="primary" id="mic">🎤 Microphone<small>Easiest. Point the laptop at the speakers. Works on any laptop.</small></button>
   <select id="indev" aria-label="Which microphone or audio input"></select>
   <button id="yt">📺 YouTube / Spotify tab, clean full screen<small>Opens a helper tab that shares the music tab, so this tab shows no "sharing" bar. Chrome or Edge.</small></button>
-  <button id="sys">🎧 Spotify / browser tab audio<small id="syshint">Most accurate. Play the music in a Chrome or Edge <b>tab</b> (e.g. open.spotify.com), pick that tab and turn on "Also share tab audio". App windows can't share sound. On Windows, "Entire screen" + "Share system audio" works with any app (Spotify app, rekordbox).</small></button>
+  <button id="sys">🎧 Spotify / browser tab audio<small id="syshint">Most accurate. Play the music in a <b>tab</b> of this same Chrome or Edge (e.g. open.spotify.com or YouTube), pick that tab and turn on "Also share tab audio". Tabs in another browser, an Incognito window or another Chrome profile don't show up. App windows (like the Spotify app) can't share sound: use the app below.</small></button>
   <label class="btn" for="file">🎵 Play an audio file<small>Test it with one of the practice-pack tracks.</small></label>
   <input type="file" id="file" accept="audio/*" hidden>
   <div id="err"></div>
+  <p id="notab"></p>
+  <p id="appline">🖥 <b>No tab to pick, or using the Spotify app?</b> Get the free Decks Visuals app. It hears everything playing on the computer, with no tab picking: <a href="https://github.com/jondik14/visuals-/releases/download/mac-latest/DecksVisuals-mac.zip">Mac</a> · <a href="https://github.com/jondik14/visuals-/releases/download/win-latest/DecksVisuals-windows.zip">Windows</a></p>
   <p id="keyhelp" style="margin:12px 0 0;font-size:13px">Then press <kbd>F</kbd> for fullscreen. <kbd>Space</kbd> next look · <kbd>K</kbd> kick FX strength · <kbd>S</kbd> strobe (off by default) · <kbd>L</kbd> keep a look as a favourite · <kbd>M</kbd> favourites only · <kbd>V</kbd> voice commands · <kbd>G</kbd> AI visuals (live AI pictures to the music) · <kbd>T</kbd> studio (make your own looks) · <kbd>B</kbd> never show this look again · <kbd>Q</kbd> quality · <kbd>D</kbd> fire a drop · <kbd>[</kbd> <kbd>]</kbd> sync timing · <kbd>A</kbd> auto-change · <kbd>↑</kbd><kbd>↓</kbd> sensitivity · <kbd>H</kbd> hide info</p>
   <p id="touchhelp" style="margin:12px 0 0;font-size:13px">Tap the visuals to show or hide the controls. For full screen on iPhone: Share → Add to Home Screen, then open it from there.</p>
 </div></div>
@@ -420,8 +423,11 @@ addEventListener('keydown',e=>{if(!viz||(e.target&&e.target.matches&&e.target.ma
   else if(k==='escape'&&remCardOpen){remoteCard(false)}
   else if(k==='h'){hudHidden=!hudHidden;hud.classList.toggle('hide',hudHidden);if(!hudHidden)flashHud()}});
 if(touch)document.body.classList.add('touch');$('qv').textContent=QUAL[qi].n;
-if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){$('sys').style.display='none';$('yt').style.display='none'}
-else if(!navigator.userAgentData)$('syshint').textContent='Needs Chrome or Edge: this browser can\'t share tab or system sound.'; // Safari / Firefox share video only
+const CAN_TAB=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&navigator.userAgentData&&!navigator.userAgentData.mobile); // Safari, Firefox and phones can't share a tab's sound
+if(!CAN_TAB){$('sys').style.display='none';$('yt').style.display='none';const n=$('notab');n.style.display='block';
+  n.innerHTML=touch?'🎧 Phones and tablets can\'t share the sound of YouTube or Spotify with a web page. Use the 🎤 Microphone, or open this page on a computer.'
+    :'🎧 <b>This browser can\'t share the sound of a YouTube or Spotify tab.</b> Open this page in Chrome or Edge, or get the free Decks Visuals app: it hears everything playing on the computer. <a href="https://github.com/jondik14/visuals-/releases/download/mac-latest/DecksVisuals-mac.zip">Mac app</a> · <a href="https://github.com/jondik14/visuals-/releases/download/win-latest/DecksVisuals-windows.zip">Windows app</a>'}
+else $('appline').style.display='block';
 // ---- choose which microphone / audio input (e.g. BlackHole, a USB interface) ----
 async function listInputs(){const sel=$('indev');let ds=[];try{ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&d.label)}catch(e){}
   if(ds.length<2){sel.style.display='none';return}
@@ -445,7 +451,7 @@ $('yt').onclick=()=>{unlockAudio();err.textContent='';
 // ---- inside the Mac app: the app captures the Mac's sound and streams it in ----
 const NATIVE=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.decks);
 let nativeNode=null,nativePort=null;
-if(NATIVE){$('nat').style.display='block';$('yt').style.display='none';$('sys').style.display='none';$('mic').classList.remove('primary')}
+if(NATIVE){$('nat').style.display='block';$('yt').style.display='none';$('sys').style.display='none';$('notab').style.display='none';$('appline').style.display='none';$('mic').classList.remove('primary')}
 window.__decksPCM=b64=>{if(!nativePort)return;const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const f=new Float32Array(u.buffer);nativePort.postMessage(f,[f.buffer])};
 window.__decksNativeError=m=>{err.textContent=m;if(viz)toast('⚠️ '+m.split('.')[0])};
 window.__decksNativeReady=async()=>{try{if(!viz&&!init())return;
