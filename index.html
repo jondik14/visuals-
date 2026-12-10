@@ -133,6 +133,7 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
   <div class="airow"><span>Runs on</span><select id="aiengine" aria-label="Where the AI runs"><option value="local">This computer: free</option><option value="fal">fal.ai: paid, any device</option></select></div>
   <div id="ailocal">
     <p>Free. The AI runs on your own graphics card (AMD, NVIDIA, Intel or Apple). Use Chrome or Edge on a computer. The first start downloads the AI model once (about 2.5 GB). After that it loads from this computer in about 10 to 30 seconds.</p>
+    <div class="stbtns"><button id="aiget">⬇ Get the free AI ready now</button></div>
     <p class="small2"><span id="aimodelst"></span> · <a href="#" id="aidelmodel">Delete the downloaded model</a></p>
   </div>
   <div id="aikeybox">
@@ -1064,15 +1065,15 @@ const LE=(()=>{let w=null,st='off',pr=null,gpu='',id=0,warned=false;const jobs=n
   async function check(){if(SD.ep!=='webgpu')return'';if(!navigator.gpu)return'nogpu';let a=null;
     try{a=await navigator.gpu.requestAdapter({powerPreference:'high-performance'})}catch(e){}
     if(!a)return'nogpu';const i=a.info||{};gpu=[i.vendor,i.architecture].filter(Boolean).join(' ').toUpperCase();return a.features.has('shader-f16')?'':'nof16'}
-  async function boot(){if(st!=='off')return;st='check';pr=null;const bad=await check();if(st!=='check')return; // stopped meanwhile
+  async function boot(){if(st!=='off')return;st='check';pr=null;if(built)ui();const bad=await check();if(st!=='check')return; // stopped meanwhile
     if(bad)return fatal(bad);
     try{navigator.storage.persist().catch(()=>{})}catch(e){} // ask the browser to keep the model
     try{w=new Worker(URL.createObjectURL(new Blob(['('+SDW+')()'],{type:'text/javascript'})),{type:'module'})}catch(e){return fatal('other',e.message)}
     w.onmessage=got;w.onerror=e=>{e.preventDefault();fatal('other',e.message||'the AI worker stopped')};
     st='load';w.postMessage({t:'init',base:SD.base,ort:SD.ort,ep:SD.ep,cache:typeof caches!=='undefined'?SD.cache:null,total:SD.total})}
   function got(e){const m=e.data;
-    if(m.t==='progress')pr=m;
-    else if(m.t==='ready'){st='ready';pr=null;modelUI();if(on){rush=true;status()}}
+    if(m.t==='progress'){pr=m;if(shown&&!on){const n=performance.now();if(n-lastUi>400){lastUi=n;status()}}} // AI off: the panel still shows progress
+    else if(m.t==='ready'){st='ready';pr=null;modelUI();if(on)rush=true;else toast('✓ Free AI ready. Press Start AI.');ui()}
     else if(m.t==='pic'){pr=null;const j=jobs.get(m.id);if(j){jobs.delete(m.id);j.res(m)}}
     else if(m.t==='nocache'){if(!warned){warned=true;toast('⚠️ Not enough disk space to keep the AI model. It will download again next time.')}}
     else if(m.t==='error'){pr=null;if(m.init||m.kind==='gpu')return fatal(m.kind,m.msg);const j=jobs.get(m.id);if(j){jobs.delete(m.id);j.rej(err(m.kind,m.msg))}}}
@@ -1142,11 +1143,11 @@ function feedback(){return{on,runsOn:local()?'this computer (free)':'fal.ai',wor
 // ---------- panel ----------
 function status(){if(!built)return;const el=$('aistat');let t;
   if(note)t=note;
-  else if(on&&local()&&LE.st!=='ready')t=localText();
+  else if(local()&&(LE.st==='check'||LE.st==='load'))t=localText();
   else if(on)t=hold?'⏸ Holding this picture. No cost while it is held.':made?`✨ ${made} picture${made===1?'':'s'} · ${(lat/1000).toFixed(1)} s each · `+(local()?'free':`about $${spent.toFixed(2)} so far`):LE.pr?'Getting the dream part of the model (68 MB)…':'Making the first picture…';
-  else t=made?`Off · ${made} picture${made===1?'':'s'} this session`+(spent?` · about $${spent.toFixed(2)}`:''):'Off';
+  else t=(made?`Off · ${made} picture${made===1?'':'s'} this session`+(spent?` · about $${spent.toFixed(2)}`:''):'Off')+(local()&&LE.st==='ready'?' · free AI ready':'');
   el.textContent=t;el.classList.toggle('bad',!!note);$('aiprompt').textContent=lastPrompt||'—';
-  const p=on&&local()&&LE.pr,pg=$('aiprog');pg.hidden=!(p&&p.phase==='download');if(!pg.hidden)pg.value=p.done/p.total}
+  const p=local()&&LE.st!=='ready'&&LE.pr,pg=$('aiprog');pg.hidden=!(p&&p.phase==='download');if(!pg.hidden)pg.value=p.done/p.total}
 function costUI(){if(!built)return;const N=every(),p=per(),pics=N?3600000/(N*p):3600000/Math.max(p,lat/2);
   if(local()){$('aicost').textContent='Free. Your graphics card makes each picture'+(made?` in about ${(lat/1000).toFixed(1)} s`:' (about 1 to 3 s on a gaming card)')+'. If the visuals stutter, pick a slower "New picture".';return}
   $('aicost').textContent=`About $${(pics*model().price).toFixed(2)} an hour (${Math.round(pics)} pictures) at ${Math.round(60000/p)} BPM. This is an estimate: fal.ai shows your real spend.`}
@@ -1161,7 +1162,7 @@ function saveKey(){const v=$('aikey').value.trim();if(v.length<10||/\s/.test(v))
 function changed(keepPics){valid();saveCfg();if(!keepPics&&on){ready=[];rush=true;newSeed()}ui()}
 function ui(){if(!built)return;
   $('aigo').textContent=on?'■ Stop AI':'▶ Start AI';$('aigo').classList.toggle('on',on);$('aibtn').classList.toggle('on',on);
-  const loc=local();$('aiengine').value=cfg.engine;$('ailocal').hidden=!loc;$('aibudgetrow').hidden=loc;
+  const loc=local();$('aiengine').value=cfg.engine;$('ailocal').hidden=!loc;$('aiget').hidden=!loc||LE.st!=='off';$('aibudgetrow').hidden=loc;
   $('aikeybox').hidden=loc||!!key;$('aikeyok').hidden=loc||!key;$('aiq').options[1].textContent=loc?'Sharp (slower)':'Sharp (costs more)';
   for(const b of $('aiworlds').children)b.classList.toggle('on',!cfg.custom&&b.dataset.w===cfg.world);
   if(document.activeElement!==$('aiworld'))$('aiworld').value=cfg.custom;
@@ -1183,7 +1184,8 @@ function build(){
     else if(id==='aihold'){if(!on)return;if(hold&&capped()){toast('Raise "Stop at" first');return}hold=!hold;if(!hold){rush=true;note=''}ui()}
     else if(id==='ainew')next();
     else if(id==='aisave')savePic()
-    else if(id==='aidelmodel'){e.preventDefault();if(on&&local())stop();LE.kill();
+    else if(id==='aiget'){note='';LE.boot()}
+    else if(id==='aidelmodel'){e.preventDefault();if(on&&local())stop();LE.kill();ui();
       (typeof caches!=='undefined'?caches.delete(SD.cache):Promise.resolve()).then(()=>{toast('🗑 Free AI model deleted from this computer');modelUI()})}});
   P.addEventListener('change',e=>{const t=e.target;if(t.matches('select,input[type=range]'))t.blur();
     if(t.id==='aiengine'){cfg.engine=t.value;note='';if(!local())LE.kill();else if(on)LE.boot();if(on&&!local()&&!key)note='Paste your fal.ai key first.';hold=false;modelUI();changed();return}
