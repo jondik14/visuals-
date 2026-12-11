@@ -46,15 +46,15 @@ small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight
 #touchhelp{display:none}.touch #touchhelp{display:block}.touch #keyhelp{display:none}
 kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
 #st{z-index:1;display:none}#st.on{display:block}
-#studio,#ai{position:fixed;right:max(16px,env(safe-area-inset-right));top:16px;bottom:16px;width:350px;box-sizing:border-box;overflow-y:auto;z-index:5;background:rgba(16,16,22,.96);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
-#studio.hide,#ai.hide{display:none}
-@media (max-width:700px){#studio,#ai{left:8px;right:8px;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:62vh;max-height:62dvh}body.stopen #hud{opacity:0;pointer-events:none}}
-#studio button,#studio label.btn,#ai button{display:inline-block;width:auto;margin:0;padding:8px 10px;font-size:13px;border-radius:9px}
-#studio button.on,#ai button.on{border-color:var(--accent);color:var(--accent)}
-#studio select,#studio input[type=text],#ai select,#ai input[type=text],#ai input[type=password]{font:inherit;font-size:13px;background:#16161c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-width:0;max-width:100%;box-sizing:border-box}
-#studio input[type=range],#ai input[type=range]{width:100%;min-width:0;accent-color:var(--accent);margin:0}
-#studio p,#ai p{margin:4px 0 8px;font-size:12px;line-height:1.4}
-.sthead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sthead b{font-size:16px}#studio .sthead button,#ai .sthead button{margin-left:auto}
+#studio,#ai,#mk{position:fixed;right:max(16px,env(safe-area-inset-right));top:16px;bottom:16px;width:350px;box-sizing:border-box;overflow-y:auto;z-index:5;background:rgba(16,16,22,.96);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+#studio.hide,#ai.hide,#mk.hide{display:none}
+@media (max-width:700px){#studio,#ai,#mk{left:8px;right:8px;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:62vh;max-height:62dvh}body.stopen #hud{opacity:0;pointer-events:none}}
+#studio button,#studio label.btn,#ai button,#mk button,#mk label.btn{display:inline-block;width:auto;margin:0;padding:8px 10px;font-size:13px;border-radius:9px}
+#studio button.on,#ai button.on,#mk button.on{border-color:var(--accent);color:var(--accent)}
+#studio select,#studio input[type=text],#ai select,#ai input[type=text],#ai input[type=password],#mk select,#mk input[type=text]{font:inherit;font-size:13px;background:#16161c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-width:0;max-width:100%;box-sizing:border-box}
+#studio input[type=range],#ai input[type=range],#mk input[type=range]{width:100%;min-width:0;accent-color:var(--accent);margin:0}
+#studio p,#ai p,#mk p{margin:4px 0 8px;font-size:12px;line-height:1.4}
+.sthead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sthead b{font-size:16px}#studio .sthead button,#ai .sthead button,#mk .sthead button{margin-left:auto}
 .stsec{margin:14px 0 6px;font-weight:600}.stsec .small2{font-weight:400;margin-left:6px;display:inline}
 .stbtns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.stbtns input[type=text]{flex:1}
 .strow{display:flex;align-items:center;gap:8px;margin:6px 0}
@@ -71,6 +71,23 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
 #aiprompt{font:11px/1.45 ui-monospace,Menlo,monospace;color:var(--muted);background:#0c0c10;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:30px;word-break:break-word}
 #aihist{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}#aihist img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:2px solid transparent;cursor:pointer;display:block}#aihist img.cur{border-color:var(--accent)}
 #stthumb{position:static;inset:auto;width:44px;height:44px;border-radius:6px;border:1px solid var(--line);display:none;background:#000}
+#mktabs{display:flex;gap:4px;margin:8px 0 2px}
+#mk #mktabs button{flex:1;padding:8px 2px;text-align:center}
+#mk .mkr span.dim{opacity:.45}
+#mkval{min-height:15px;font-variant-numeric:tabular-nums}
+.mkdirty{color:var(--accent);font-size:11px}
+.mkc{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-right:4px}
+.mkc input[type=color]{width:36px;height:28px;border:1px solid var(--line);border-radius:6px;background:#16161c;padding:1px;cursor:pointer}
+#mktxt{display:block;width:100%;box-sizing:border-box;min-height:190px;margin:6px 0;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#0b0b0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;white-space:pre;overflow:auto;tab-size:2}
+#mkerr{white-space:pre-wrap;min-height:15px}
+#mkerr.bad{color:#ff8a8a}
+.mkhelp summary{cursor:pointer;color:var(--accent);margin:8px 0 4px}
+.mkhelp code,.mkhelp pre{font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b0b0f;border-radius:4px;padding:1px 4px}
+.mkhelp pre{padding:6px 8px;white-space:pre-wrap;margin:4px 0}
+#mk .mkwarn button{padding:5px 8px;font-size:12px;margin-top:4px}
+#mk button:disabled{opacity:.4;cursor:default}
+#mk .stbtns .small2{margin:0 2px 0 0}
+#mk select{width:100%}
 </style>
 </head>
 <body>
@@ -89,20 +106,21 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
   <div id="err"></div>
   <p id="notab"></p>
   <p id="appline">🖥 <b>No tab to pick, or using the Spotify app?</b> Get the free Decks Visuals app. It hears everything playing on the computer, with no tab picking: <a href="https://github.com/jondik14/visuals-/releases/download/mac-latest/DecksVisuals-mac.zip">Mac</a> · <a href="https://github.com/jondik14/visuals-/releases/download/win-latest/DecksVisuals-windows.zip">Windows</a></p>
-  <p id="keyhelp" style="margin:12px 0 0;font-size:13px">Then press <kbd>F</kbd> for fullscreen. <kbd>Space</kbd> next look · <kbd>K</kbd> kick FX strength · <kbd>S</kbd> strobe (off by default) · <kbd>L</kbd> keep a look as a favourite · <kbd>M</kbd> favourites only · <kbd>V</kbd> voice commands · <kbd>G</kbd> AI visuals (live AI pictures to the music) · <kbd>T</kbd> studio (make your own looks) · <kbd>B</kbd> never show this look again · <kbd>Q</kbd> quality · <kbd>D</kbd> fire a drop · <kbd>[</kbd> <kbd>]</kbd> sync timing · <kbd>A</kbd> auto-change · <kbd>↑</kbd><kbd>↓</kbd> sensitivity · <kbd>H</kbd> hide info</p>
+  <p id="keyhelp" style="margin:12px 0 0;font-size:13px">Then press <kbd>F</kbd> for fullscreen. <kbd>Space</kbd> next look · <kbd>K</kbd> kick FX strength · <kbd>S</kbd> strobe (off by default) · <kbd>L</kbd> keep a look as a favourite · <kbd>M</kbd> favourites only · <kbd>V</kbd> voice commands · <kbd>G</kbd> AI visuals (live AI pictures to the music) · <kbd>T</kbd> studio (make your own looks) · <kbd>X</kbd> look maker (build your own visuals) · <kbd>B</kbd> never show this look again · <kbd>Q</kbd> quality · <kbd>D</kbd> fire a drop · <kbd>[</kbd> <kbd>]</kbd> sync timing · <kbd>A</kbd> auto-change · <kbd>↑</kbd><kbd>↓</kbd> sensitivity · <kbd>H</kbd> hide info</p>
   <p id="touchhelp" style="margin:12px 0 0;font-size:13px">Tap the visuals to show or hide the controls. For full screen on iPhone: Share → Add to Home Screen, then open it from there.</p>
 </div></div>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
 <div id="remote" class="hide"><div class="rbox"><b>📱 Phone remote</b><div id="remqr"></div><p>Scan with your phone camera, or open<br><span id="remurl"></span></p><p>Code <span id="remcode"></span></p><p id="remstat">Starting…</p><small>Tap here or press R to close</small></div></div>
 <div id="hud" class="hide"><div id="name">—</div>
-<div id="keys"><kbd>Space</kbd> next · <kbd>A</kbd> auto: <span id="auto">on</span> · <kbd>K</kbd> kick FX: <span id="kv">2</span> · <kbd>S</kbd> strobe: <span id="sv">off</span> · <kbd>↑↓</kbd> gain <span id="gainv">1.0</span>× · <kbd>L</kbd> keep ★ · <kbd>C</kbd>/<kbd>P</kbd>/<kbd>O</kbd> more colour/punch/motion (⇧ less) · <kbd>E</kbd> copy feedback · <kbd>M</kbd> favs only · <kbd>V</kbd> voice · <kbd>B</kbd> bin · <kbd>Q</kbd> quality: <span id="qv">high</span> · <kbd>G</kbd> AI · <kbd>I</kbd> AI on/off · <kbd>N</kbd> new AI picture · <kbd>T</kbd> studio · <kbd>R</kbd> phone remote · <kbd>F</kbd> fullscreen · <kbd>H</kbd> hide</div>
+<div id="keys"><kbd>Space</kbd> next · <kbd>A</kbd> auto: <span id="auto">on</span> · <kbd>K</kbd> kick FX: <span id="kv">2</span> · <kbd>S</kbd> strobe: <span id="sv">off</span> · <kbd>↑↓</kbd> gain <span id="gainv">1.0</span>× · <kbd>L</kbd> keep ★ · <kbd>C</kbd>/<kbd>P</kbd>/<kbd>O</kbd> more colour/punch/motion (⇧ less) · <kbd>E</kbd> copy feedback · <kbd>M</kbd> favs only · <kbd>V</kbd> voice · <kbd>B</kbd> bin · <kbd>Q</kbd> quality: <span id="qv">high</span> · <kbd>G</kbd> AI · <kbd>I</kbd> AI on/off · <kbd>N</kbd> new AI picture · <kbd>T</kbd> studio · <kbd>X</kbd> look maker · <kbd>R</kbd> phone remote · <kbd>F</kbd> fullscreen · <kbd>H</kbd> hide</div>
 <div id="meta"><span id="beatdot">●</span> <span id="bpm">— BPM</span> · <span id="phase">listening</span> · <span id="lock">searching</span> · <kbd>[</kbd><kbd>]</kbd> sync <span id="ofs">+70</span>ms · <span id="fps"></span></div>
-<div id="pad"><button data-k="l">Keep ★</button><button data-k="m" id="favbtn">Favs only</button><button data-k="v" id="voicebtn">Voice 🎙</button><button data-k="e">Copy feedback</button><button data-k=" ">Next ▶</button><button data-k="b">Bin 🗑</button><button data-k="k">Kick FX</button><button data-k="q">Quality</button><button data-k="[">Sync −</button><button data-k="]">Sync +</button><button data-k="s">Strobe</button><button data-k="d">Drop!</button><button data-k="a">Auto</button><button data-k="r" id="rembtn">Phone 📱</button><button data-k="g" id="aibtn">AI ✨</button><button data-k="t" id="stbtn">Studio 🎨</button><button data-k="f" id="fsbtn">Full screen</button></div>
+<div id="pad"><button data-k="l">Keep ★</button><button data-k="m" id="favbtn">Favs only</button><button data-k="v" id="voicebtn">Voice 🎙</button><button data-k="e">Copy feedback</button><button data-k=" ">Next ▶</button><button data-k="b">Bin 🗑</button><button data-k="k">Kick FX</button><button data-k="q">Quality</button><button data-k="[">Sync −</button><button data-k="]">Sync +</button><button data-k="s">Strobe</button><button data-k="d">Drop!</button><button data-k="a">Auto</button><button data-k="r" id="rembtn">Phone 📱</button><button data-k="g" id="aibtn">AI ✨</button><button data-k="t" id="stbtn">Studio 🎨</button><button data-k="x" id="mkbtn">Make 🛠</button><button data-k="f" id="fsbtn">Full screen</button></div>
 <div id="lmh"><i></i><i></i><i></i></div><div class="small2">bass · mids · treble</div><div id="level"><i></i></div></div>
 <div id="studio" class="hide">
   <div class="sthead"><b>Studio</b><span class="small2">make your own looks</span><button id="stclose" aria-label="Close Studio">✕</button></div>
   <label class="strow"><input type="checkbox" id="ston"> Studio effects on</label>
+  <div class="stbtns"><button id="stmk">🛠 Make your own visuals: the look maker</button></div>
   <div class="stsec">My looks</div>
   <select id="stlooks" aria-label="Choose a look" style="width:100%"></select>
   <div class="stbtns"><input type="text" id="stname" placeholder="Name this look" maxlength="40" aria-label="Look name"><button id="stsave">Save</button><button id="stdel">Delete</button></div>
@@ -124,6 +142,20 @@ kbd{border:1px solid #444;border-bottom-width:2px;border-radius:4px;padding:0 5p
   <div class="stsec">What the music is doing</div>
   <div id="stmeters"></div>
   <p class="small2">Voice: "more melt", "less trails", "no kaleidoscope", "surprise me", "go back", "keep that one". Say "note" then anything to save a comment.</p>
+</div>
+<div id="mk" class="hide">
+  <div class="sthead"><b>Look maker 🛠</b><span class="small2">build your own visuals</span><button id="mkclose" aria-label="Close look maker">✕</button></div>
+  <div id="mkst" class="small2"></div>
+  <div class="stbtns"><button id="mkgrab">✏️ Edit what's playing</button><button id="mkrnd">🎲 Random</button><button id="mknudge">✨ Nudge</button><button id="mkundo">↩ Undo</button></div>
+  <select id="mktpl" aria-label="Start from a template"><option value="">Start from a template…</option><option value="blank">Blank: just a wave</option><option value="tunnel">Spiral tunnel</option><option value="bass">Bass waves</option><option value="kaleido">Kaleido bloom</option><option value="rings">Neon rings</option><option value="mirror">Mirror tunnel</option></select>
+  <div id="mktabs"><button data-tab="move">Move</button><button data-tab="trails">Trails</button><button data-tab="wave">Wave</button><button data-tab="shapes">Shapes</button><button data-tab="code">Code</button></div>
+  <div id="mkval" class="small2"></div>
+  <div id="mkbody"></div>
+  <div class="stsec">Save</div>
+  <div class="stbtns"><input type="text" id="mkname" placeholder="Name your look" maxlength="40" aria-label="Look name"><button id="mksave" class="primary">💾 Save</button></div>
+  <select id="mkmine" aria-label="My saved looks"></select>
+  <div class="stbtns"><button id="mkplay">▶ Play</button><button id="mkdel">Delete</button><button id="mkexp">Export</button><label class="btn" for="mkimp">Import</label><input type="file" id="mkimp" accept=".json,application/json" hidden></div>
+  <p class="small2">Saved looks join the mix and come up more often. Export makes a file you can back up or share. Import also takes butterchurn preset files (.json).</p>
 </div>
 <div id="ai" class="hide">
   <div class="sthead"><b>AI visuals ✨</b><span class="small2">live AI pictures to the music</span><button id="aiclose" aria-label="Close AI visuals">✕</button></div>
@@ -270,6 +302,7 @@ function init(){unlockAudio();
   inGain.connect(agc);inGain.connect(analyser);
   size();const q=QUAL[qi];viz=BC.createVisualizer(ctx,canvas,{width:canvas.width,height:canvas.height,pixelRatio:1,meshWidth:q.mw,meshHeight:q.mh,textureRatio:q.tex,outputFXAA:q.aa});const bassBoost=ctx.createBiquadFilter();bassBoost.type='lowshelf';bassBoost.frequency.value=160;bassBoost.gain.value=10;agc.connect(bassBoost);viz.connectAudio(bassBoost); // looks react harder to bass
   presets={};for(const g of ['butterchurnPresets','butterchurnPresetsExtra','butterchurnPresetsExtra2','butterchurnPresetsMD1']){const m=window[g];if(m)try{Object.assign(presets,(m.default||m).getPresets())}catch(e){}}
+  if(typeof MK!=='undefined')MK.inject(); // your own looks from the look maker
   let bin=[];try{bin=JSON.parse(localStorage.getItem('vizBin')||'[]')}catch(e){}
   for(const n of Object.keys(presets))if(scores[n]===undefined&&SEED.authors.some(a=>n.startsWith(a+' - ')))scores[n]=1;
   allNames=shuffle(Object.keys(presets).filter(n=>!bin.includes(n)));names=allNames.slice();load(0,0);
@@ -393,7 +426,7 @@ function drawFx(){
   if(flash>0.02){fxc.fillStyle=`rgba(255,255,255,${flash*0.85})`;fxc.fillRect(0,0,w,h);flash*=0.7}
   pulse*=0.86;
 }
-let fr=0,fT=0;function loop(){const now=performance.now();fr++;if(now-fT>1000){$('fps')&&($('fps').textContent=fr+' fps');fr=0;fT=now}analyse(now);viz.render();drawFx();if(typeof AI!=='undefined')AI.frame(now);if(typeof ST!=='undefined')ST.frame(now);requestAnimationFrame(loop)}
+let fr=0,fT=0;function loop(){const now=performance.now();fr++;if(now-fT>1000){$('fps')&&($('fps').textContent=fr+' fps');fr=0;fT=now}analyse(now);if(typeof MK!=='undefined')MK.frame(now);try{viz.render()}catch(e){if(typeof MK!=='undefined')MK.renderError(e);else console.error(e)}drawFx();if(typeof AI!=='undefined')AI.frame(now);if(typeof ST!=='undefined')ST.frame(now);requestAnimationFrame(loop)}
 
 async function useStream(s){if(!s.getAudioTracks().length){err.textContent='No sound came through. App windows (like the Spotify app) can\'t share audio: play the music in a Chrome tab (open.spotify.com), pick that tab and turn on "Also share tab audio". On Windows you can also pick "Entire screen" + "Share system audio".';return}
   if(!init())return;ctx.createMediaStreamSource(s).connect(inGain)}
@@ -427,6 +460,7 @@ addEventListener('keydown',e=>{if(!viz||(e.target&&e.target.matches&&e.target.ma
   else if(k==='i'){if(typeof AI!=='undefined')AI.run()}
   else if(k==='n'){if(typeof AI!=='undefined')AI.next()}
   else if(k==='t'){if(typeof ST!=='undefined')ST.toggle()}
+  else if(k==='x'){if(typeof MK!=='undefined')MK.toggle()}
   else if(k==='r'){remoteCard()}
   else if(k==='escape'&&remCardOpen){remoteCard(false)}
   else if(k==='h'){hudHidden=!hudHidden;hud.classList.toggle('hide',hudHidden);if(!hudHidden)flashHud()}});
@@ -679,7 +713,7 @@ function set(v){
 function refresh(){const a=active();FXS.studio=a;$('st').classList.toggle('on',a);canvas.style.visibility=a?'hidden':'';
   if(a){canvas.style.transform='none';canvas.style.filter='none';resize()}}
 const glReady=()=>!!gl||initGL();
-function toggle(){if(!viz)return;if(!shown&&typeof AI!=='undefined')AI.close();shown=!shown;$('studio').classList.toggle('hide',!shown);document.body.classList.toggle('stopen',shown);if(shown&&!touched){touched=true;set(true)}if(shown)ui()}
+function toggle(){if(!viz)return;if(!shown&&typeof AI!=='undefined')AI.close();if(!shown&&typeof MK!=='undefined')MK.close();shown=!shown;$('studio').classList.toggle('hide',!shown);document.body.classList.toggle('stopen',shown);if(shown&&!touched){touched=true;set(true)}if(shown)ui()}
 
 // ---------- drawings ----------
 const imgCache={};let idb=null,idbWarned=false,videoEl=null;
@@ -826,6 +860,371 @@ build();
 return{resize,frame,toggle,set,refresh,glReady,heard:voice,react,quickSave,feedback,get on(){return on},get shown(){return shown},get S(){return S},
   dbg:()=>({video:!!videoEl,on,shown,gl:!!gl,glError:gl?gl.getError():-1,W,H,hasDraw,drawAspect,cur:clone(cur),looks:looks.length,undo:undo.length,evolve,beats,S:{...S},notes:notes.length}),ACID};
 })();
+</script>
+<script id="maker-js">
+// ===== Look maker: build your own MilkDrop looks with sliders, buttons and code =====
+// A look is a MilkDrop preset (butterchurn format). Sliders change its numbers live, "reacts to" adds
+// a line of code that moves a number with the music, and the Code tab edits the preset's own code and shaders.
+const MK=(()=>{
+const DEF={decay:.98,gammaadj:2,echo_zoom:2,echo_alpha:0,echo_orient:0,red_blue:0,brighten:0,darken:0,wrap:1,darken_center:0,solarize:0,invert:0,fshader:0,b1n:0,b2n:0,b3n:0,b1x:1,b2x:1,b3x:1,b1ed:.25,wave_mode:0,additivewave:0,wave_dots:0,wave_thick:0,wave_a:.8,wave_scale:1,wave_smoothing:.75,wave_mystery:0,modwavealphabyvolume:0,modwavealphastart:.75,modwavealphaend:.95,wave_r:1,wave_g:1,wave_b:1,wave_x:.5,wave_y:.5,wave_brighten:1,mv_x:12,mv_y:9,mv_dx:0,mv_dy:0,mv_l:.9,mv_r:1,mv_g:1,mv_b:1,mv_a:1,warpanimspeed:1,warpscale:1,zoomexp:1,zoom:1,rot:0,cx:.5,cy:.5,dx:0,dy:0,warp:1,sx:1,sy:1,ob_size:.01,ob_r:0,ob_g:0,ob_b:0,ob_a:0,ib_size:.01,ib_r:.25,ib_g:.25,ib_b:.25,ib_a:0};
+const SDEF={enabled:0,sides:4,additive:0,thickoutline:0,textured:0,num_inst:1,tex_zoom:1,tex_ang:0,x:.5,y:.5,rad:.1,ang:0,r:1,g:0,b:0,a:1,r2:0,g2:1,b2:0,a2:0,border_r:1,border_g:1,border_b:1,border_a:.1};
+const MARK='/* look maker */';
+const SRC={none:'nothing',bass:'Bass',mid:'Mids',treb:'Treble',vol:'Loudness',kick:'Kick',snare:'Hats / snare',build:'Build-up',sway:'Slow sway',wobble:'Fast wobble'};
+const SX={bass:'__m.bass',mid:'__m.mid',treb:'__m.treb',vol:'__m.vol',kick:'__m.kick',snare:'__m.snare',build:'__m.build',sway:'Math.sin(a.time*.6)',wobble:'Math.sin(a.time*2.7)'};
+// the app fills MKA with its own 0..1 music levels; other MilkDrop players fall back to the preset's bass/mid/treb
+const MHEAD='var __m=self.MKA||{bass:Math.min(1,Math.max(0,a.bass-.7)*.75),mid:Math.min(1,Math.max(0,a.mid-.7)*.75),treb:Math.min(1,Math.max(0,a.treb-.7)*.75),vol:Math.min(1,Math.max(0,(a.bass+a.mid+a.treb)/3-.7)*.75),kick:Math.min(1,Math.max(0,a.bass-1.3)),snare:Math.min(1,Math.max(0,a.treb-1.3)),build:0};';
+// sliders: k = preset value, l = label, r = can react to the music, h = help
+const P={
+ move:[{k:'zoom',l:'Zoom',min:.85,max:1.15,st:.001,r:1,h:'Above 1 flies in. Below 1 flies out.'},{k:'rot',l:'Spin',min:-.2,max:.2,st:.001,r:1,h:'Turns the picture each frame.'},
+  {k:'warp',l:'Wobble',min:0,max:3,st:.01,r:1,h:'Wavy bending.'},{k:'warpscale',l:'Wobble size',min:.1,max:5,st:.01},{k:'warpanimspeed',l:'Wobble speed',min:0,max:5,st:.01},
+  {k:'dx',l:'Drift ←→',min:-.03,max:.03,st:.0005,r:1,h:'Slides the picture sideways.'},{k:'dy',l:'Drift ↑↓',min:-.03,max:.03,st:.0005,r:1,h:'Slides the picture up or down.'},
+  {k:'sx',l:'Stretch ←→',min:.9,max:1.1,st:.001,r:1},{k:'sy',l:'Stretch ↑↓',min:.9,max:1.1,st:.001,r:1},
+  {k:'cx',l:'Centre ←→',min:0,max:1,st:.01,h:'Where zoom and spin happen.'},{k:'cy',l:'Centre ↑↓',min:0,max:1,st:.01},{k:'zoomexp',l:'Zoom curve',min:.2,max:3,st:.01,h:'Below 1: the edges move faster than the middle.'}],
+ trails:[{k:'decay',l:'Trail length',min:.8,max:1,st:.001,r:1,h:'1 = trails stay forever. Lower = they fade fast.'},{k:'gammaadj',l:'Brightness',min:.5,max:4,st:.01,r:1,cs:1},
+  {k:'echo_alpha',l:'Mirror echo',min:0,max:1,st:.01,r:1,cs:1,h:'Blends in a zoomed or flipped copy.'},{k:'echo_zoom',l:'Echo zoom',min:.3,max:3,st:.01,cs:1},{k:'fshader',l:'Rainbow tint',min:0,max:1,st:.01,cs:1},
+  {k:'ob_size',l:'Outer border',min:0,max:.5,st:.005},{k:'ob_a',l:'Outer border see',min:0,max:1,st:.01,r:1},{k:'ib_size',l:'Inner border',min:0,max:.5,st:.005},{k:'ib_a',l:'Inner border see',min:0,max:1,st:.01,r:1},
+  {k:'mv_a',l:'Grid dots',min:0,max:1,st:.01},{k:'mv_x',l:'Dots across',min:0,max:64,st:1},{k:'mv_y',l:'Dots down',min:0,max:48,st:1},{k:'mv_l',l:'Dot trail',min:0,max:5,st:.05}],
+ wave:[{k:'wave_scale',l:'Size',min:.05,max:4,st:.01,r:1},{k:'wave_a',l:'See-through',min:0,max:1,st:.01,r:1,h:'0 hides the wave.'},{k:'wave_mystery',l:'Twist',min:-1,max:1,st:.01,r:1,h:'Each wave style uses this its own way.'},
+  {k:'wave_smoothing',l:'Smooth',min:0,max:.9,st:.01},{k:'wave_x',l:'Position ←→',min:0,max:1,st:.01,r:1},{k:'wave_y',l:'Position ↑↓',min:0,max:1,st:.01,r:1},{k:'mk_hue',l:'Colour speed',min:0,max:3,st:.01,mk:1,h:'For Colour cycle.'}],
+ shape:[{k:'sides',l:'Sides',min:3,max:100,st:1,h:'100 makes a circle.'},{k:'rad',l:'Size',min:0,max:1,st:.005},{k:'x',l:'Position ←→',min:0,max:1,st:.005},{k:'y',l:'Position ↑↓',min:0,max:1,st:.005},
+  {k:'ang',l:'Angle',min:0,max:6.283,st:.01},{k:'mks_spin',l:'Spin speed',min:-3,max:3,st:.01,mk:1},{k:'num_inst',l:'Copies',min:1,max:64,st:1,re:1},{k:'mks_ring',l:'Ring size',min:0,max:.5,st:.005,mk:1,h:'Spreads the copies in a ring.'},
+  {k:'mks_orbit',l:'Ring spin',min:-2,max:2,st:.01,mk:1},{k:'a',l:'Middle see',min:0,max:1,st:.01},{k:'a2',l:'Edge see',min:0,max:1,st:.01},{k:'border_a',l:'Outline see',min:0,max:1,st:.01},
+  {k:'tex_zoom',l:'Mirror zoom',min:.2,max:3,st:.01,h:'For "Screen inside".'},{k:'mks_hue',l:'Colour speed',min:0,max:3,st:.01,mk:1,h:'For Colour cycle.'},{k:'mks_pulse',l:'Pulse amount',min:0,max:2,st:.01,mk:1}]};
+const TOG={trails:[['wrap','Wrap edges'],['brighten','Brighten',1],['darken','Darken',1],['solarize','Solarize',1],['invert','Invert',1],['darken_center','Dark centre']],
+ wave:[['wave_thick','Thick'],['wave_dots','Dots'],['additivewave','Glow'],['wave_brighten','Bright'],['modwavealphabyvolume','Fade when quiet']],
+ shape:[['additive','Glow'],['thickoutline','Thick outline'],['textured','Screen inside']]};
+const MODES=['Circle','Spiro','Blob','Blob 2','Line','Burst','Angle line','Double line'];
+const CODE=[['frame_eqs_str','Every frame: motion code'],['init_eqs_str','At the start'],['pixel_eqs_str','Every grid point'],['warp','Warp shader (GLSL)'],['comp','Colour shader (GLSL)'],['s0','Shape 1 code'],['s1','Shape 2 code'],['s2','Shape 3 code'],['s3','Shape 4 code']];
+const SNIP={warp:{
+  'Plain (no shader)':'',
+  'Ripple':'shader_body {\n  vec2 d = uv - 0.5;\n  vec2 p = uv + d * 0.015 * sin(length(d) * 40.0 - time * 4.0) * (0.5 + bass);\n  ret = texture(sampler_main, p).rgb * decay;\n}',
+  'Swirl':'shader_body {\n  vec2 d = uv - 0.5;\n  float a = 0.03 * (0.5 + bass) * (0.7 - length(d));\n  vec2 p = 0.5 + mat2(cos(a), -sin(a), sin(a), cos(a)) * d;\n  ret = texture(sampler_main, p).rgb * decay;\n}',
+  'Drip down':'shader_body {\n  vec2 p = uv;\n  p.y += 0.004 * (0.5 + treb) * (0.6 + 0.4 * sin(p.x * 30.0 + time));\n  ret = texture(sampler_main, p).rgb * decay;\n}',
+  'Colour drift':'shader_body {\n  ret = texture(sampler_main, uv).rgb * decay;\n  ret = mix(ret, ret.gbr, 0.02 + 0.03 * mid);\n}',
+  'Sharp edges':'shader_body {\n  vec2 px = texsize.zw;\n  vec3 c = texture(sampler_main, uv).rgb;\n  vec3 b = (texture(sampler_main, uv + vec2(px.x, 0.0)).rgb + texture(sampler_main, uv - vec2(px.x, 0.0)).rgb\n         + texture(sampler_main, uv + vec2(0.0, px.y)).rgb + texture(sampler_main, uv - vec2(0.0, px.y)).rgb) * 0.25;\n  ret = (c + (c - b) * 0.6) * decay;\n}'},
+ comp:{
+  'Plain (no shader)':'',
+  'Kaleidoscope':'shader_body {\n  vec2 p = uv - 0.5;\n  float r = length(p);\n  float a = atan(p.y, p.x) + time * 0.1;\n  float seg = 6.2831853 / 6.0;\n  a = abs(mod(a, seg) - seg * 0.5);\n  ret = texture(sampler_main, 0.5 + r * vec2(cos(a), sin(a))).rgb * 1.6;\n}',
+  'RGB split':'shader_body {\n  vec2 d = (uv - 0.5) * (0.004 + 0.012 * bass);\n  ret.r = texture(sampler_main, uv + d).r;\n  ret.g = texture(sampler_main, uv).g;\n  ret.b = texture(sampler_main, uv - d).b;\n  ret *= 1.6;\n}',
+  'Neon edges':'shader_body {\n  vec2 px = texsize.zw * 1.5;\n  vec3 c = texture(sampler_main, uv).rgb;\n  vec3 e = abs(texture(sampler_main, uv + vec2(px.x, 0.0)).rgb - texture(sampler_main, uv - vec2(px.x, 0.0)).rgb)\n         + abs(texture(sampler_main, uv + vec2(0.0, px.y)).rgb - texture(sampler_main, uv - vec2(0.0, px.y)).rgb);\n  ret = c * 0.6 + e * 4.0 * hue_shader;\n}',
+  'Rainbow':'shader_body {\n  ret = texture(sampler_main, uv).rgb * hue_shader * 2.2;\n}',
+  'Pixels':'shader_body {\n  vec2 n = vec2(96.0, 54.0);\n  ret = texture(sampler_main, (floor(uv * n) + 0.5) / n).rgb * 1.5;\n}',
+  'Mirror':'shader_body {\n  vec2 p = uv;\n  p.x = 0.5 - abs(p.x - 0.5);\n  ret = texture(sampler_main, p).rgb * 1.5;\n}'}};
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>Math.round(v*1000)/1000;
+let cur=null,base='',shown=false,tab='move',si=0,codeKey='frame_eqs_str',undo=[],dirty=false,myRunner=null,autoWas=null,errN=0,errT=0;
+let made={};try{made=JSON.parse(localStorage.getItem('vizMade')||'{}')||{}}catch(e){}
+const MKA=window.MKA={bass:0,mid:0,treb:0,vol:0,kick:0,snare:0,build:0};let seenSn=0;
+
+// ---------- preset helpers ----------
+function strip(s){s=String(s||'');const i=s.indexOf(MARK);return i<0?s:s.slice(0,i).replace(/\s+$/,'')}
+function norm(src){
+  const p=clone(src||{});
+  p.baseVals=p.baseVals||{};
+  for(const k of ['init_eqs_str','frame_eqs_str','pixel_eqs_str'])p[k]=strip(p[k]);
+  for(const k of ['warp','comp'])p[k]=typeof p[k]==='string'?p[k]:'';
+  for(const k of ['init_eqs','frame_eqs','pixel_eqs'])delete p[k];
+  const sh=p.shapes||[],wv=p.waves||[];p.shapes=[];p.waves=[];
+  for(let i=0;i<4;i++){const s=sh[i]||{},w=wv[i]||{};
+    p.shapes.push({baseVals:Object.assign({},s.baseVals||{}),init_eqs_str:strip(s.init_eqs_str),frame_eqs_str:strip(s.frame_eqs_str)});
+    p.waves.push({baseVals:Object.assign({},w.baseVals||{}),init_eqs_str:strip(w.init_eqs_str),frame_eqs_str:strip(w.frame_eqs_str),point_eqs_str:strip(w.point_eqs_str)})}
+  p.mk=Object.assign({r:{},s:[{},{},{},{}],wc:0},p.mk||{});
+  while(p.mk.s.length<4)p.mk.s.push({});
+  return p}
+const bv=k=>{const v=cur.p.baseVals[k];return v===undefined?(k.startsWith('mk')?0:DEF[k]):v};
+const sv=(i,k)=>{const v=cur.p.shapes[i].baseVals[k];return v===undefined?(k.startsWith('mk')?0:SDEF[k]):v};
+// does the look's own code set this value? Then a slider adds on top instead of setting it.
+const setRe=k=>new RegExp('\\ba\\.'+k+'\\s*(?:[-+*/%]?=)(?!=)');
+function codeSets(p,k){return setRe(k).test(p.frame_eqs_str)||(/^(zoom|rot|warp|dx|dy|sx|sy|cx|cy|zoomexp)$/.test(k)&&setRe(k).test(p.pixel_eqs_str||''))}
+const span=x=>(x.max-x.min)/2;
+// add the maker's own code (reacts-to, offsets, colour cycle, shape rings) after the look's code
+function buildFrom(src){
+  const p=clone(src),mk=p.mk||{r:{},s:[]},L=[];
+  for(const x of [...P.move,...P.trails,...P.wave]){if(x.mk)continue;
+    if(codeSets(src,x.k)){L.push(`a.${x.k}+=a.mko_${x.k}||0;`)}
+    const s=mk.r[x.k];if(s&&SX[s]){L.push(`a.${x.k}+=a.mkr_${x.k}*${SX[s]};`)}}
+  if(mk.wc)L.push('a.wave_r=.5+.5*Math.sin(a.time*a.mk_hue);a.wave_g=.5+.5*Math.sin(a.time*a.mk_hue+2.1);a.wave_b=.5+.5*Math.sin(a.time*a.mk_hue+4.2);');
+  if(L.length){L.push('a.decay=Math.min(1,Math.max(0,a.decay));a.wave_a=Math.min(1,Math.max(0,a.wave_a));a.echo_alpha=Math.min(1,Math.max(0,a.echo_alpha));a.gammaadj=Math.max(.05,a.gammaadj);');
+    p.frame_eqs_str=(p.frame_eqs_str||'')+'\n'+MARK+(L.join('').includes('__m.')?MHEAD:'')+L.join('')}
+  p.shapes.forEach((s,i)=>{const b=s.baseVals||{};if(!b.enabled)return;const m=mk.s[i]||{},S=[];
+    S.push('a.ang+=a.time*(a.mks_spin||0);var __t=a.instance/Math.max(1,a.num_inst)*6.2832+a.time*(a.mks_orbit||0);a.x+=(a.mks_ring||0)*Math.cos(__t)/(a.aspecty||1);a.y+=(a.mks_ring||0)*Math.sin(__t)/(a.aspectx||1);');
+    if(m.ps&&SX[m.ps])S.push(`a.rad*=1+(a.mks_pulse||0)*${SX[m.ps]};`);
+    if(m.cyc)S.push('var __h=a.time*(a.mks_hue||.5)+a.instance*.5;a.r=.5+.5*Math.sin(__h);a.g=.5+.5*Math.sin(__h+2.1);a.b=.5+.5*Math.sin(__h+4.2);a.r2=.5+.5*Math.sin(__h+3.1);a.g2=.5+.5*Math.sin(__h+5.2);a.b2=.5+.5*Math.sin(__h+1);a.border_r=a.r;a.border_g=a.g;a.border_b=a.b;');
+    s.frame_eqs_str=(s.frame_eqs_str||'')+'\n'+MARK+(S.join('').includes('__m.')?MHEAD:'')+S.join('')});
+  return p}
+
+// ---------- check code before it reaches the screen ----------
+function dry(p){
+  const g=Object.assign({},DEF,p.baseVals,{time:1,frame:60,fps:60,bass:1.2,mid:1,treb:.9,vol:1,bass_att:1,mid_att:1,treb_att:1,vol_att:1,progress:.5,meshx:48,meshy:36,pixelsx:1280,pixelsy:720,aspectx:1,aspecty:1.78,x:.5,y:.5,rad:.5,ang:0,megabuf:new Array(256).fill(0),gmegabuf:new Array(256).fill(0)});
+  for(let i=1;i<=32;i++)g['q'+i]=0;for(let i=1;i<=8;i++)g['t'+i]=0;
+  const run=(code,label,extra)=>{let f;try{f=new Function('a',(code||'')+' return a;')}catch(e){throw new Error(label+': '+e.message)}
+    try{f(Object.assign({},g,extra||{}))}catch(e){throw new Error(label+': '+e.message)}};
+  run(p.init_eqs_str,'At the start');run(p.frame_eqs_str,'Every frame');if(p.pixel_eqs_str)run(p.pixel_eqs_str,'Every grid point');
+  p.shapes.forEach((s,i)=>{if(!(s.baseVals||{}).enabled)return;const e=Object.assign({},SDEF,s.baseVals,{instance:0});run(s.init_eqs_str,'Shape '+(i+1)+' start',e);run(s.frame_eqs_str,'Shape '+(i+1),e)});
+  p.waves.forEach((w,i)=>{if(!(w.baseVals||{}).enabled)return;const e=Object.assign({},w.baseVals,{sample:.5,value1:0,value2:0});run(w.init_eqs_str,'Wave '+(i+1)+' start',e);run(w.frame_eqs_str,'Wave '+(i+1),e);if(w.point_eqs_str)run(w.point_eqs_str,'Wave '+(i+1)+' points',e)})}
+function shaderErr(src){
+  const R=viz.renderer,gl=R&&(R.gl||canvas.getContext('webgl2'));if(!gl)return '';const out=[];
+  for(const [sh,label,field] of [[R.warpShader,'Warp shader','warp'],[R.compShader,'Colour shader','comp']]){
+    const pr=sh&&sh.shaderProgram;if(!pr||gl.getProgramParameter(pr,gl.LINK_STATUS))continue;
+    const fs=(gl.getAttachedShaders(pr)||[]).find(s=>gl.getShaderParameter(s,gl.SHADER_TYPE)===gl.FRAGMENT_SHADER);
+    let log=(fs&&gl.getShaderInfoLog(fs))||gl.getProgramInfoLog(pr)||'did not compile';
+    const user=String(src[field]||''),full=fs?gl.getShaderSource(fs)||'':'';
+    // turn the engine's line numbers into line numbers of the text you typed
+    const bi=user.indexOf('shader_body'),pre=bi<0?'':user.slice(0,bi),body=bi<0?user:user.slice(user.indexOf('{',bi)+1,user.lastIndexOf('}'));
+    const map=(seg,off)=>{const f=full.indexOf(seg.replace(/texture2D|texture3D/g,'texture'));return f<0?null:{at:full.slice(0,f).split('\n').length,off,n:seg.split('\n').length}};
+    const segs=[map(body,bi<0?0:user.slice(0,user.indexOf('{',bi)+1).split('\n').length-1),pre.trim()?map(pre,0):null].filter(Boolean);
+    log=log.split('\n').filter(l=>l.trim()).slice(0,3).map(l=>l.replace(/^ERROR:\s*\d+:(\d+):\s*/,(m,n)=>{n=+n;for(const s of segs)if(n>=s.at&&n<s.at+s.n)return 'line '+(n-s.at+s.off+1)+': ';return ''})).join('\n');
+    out.push(label+' — '+log)}
+  return out.join('\n')}
+
+// ---------- show on screen ----------
+const runner=()=>{const r=viz&&viz.renderer&&viz.renderer.presetEquationRunner;return r&&r===myRunner?r:null};
+function show(){ // returns an error message, or '' when it worked
+  if(!viz||!cur)return 'not ready';
+  const b=buildFrom(cur.p);
+  try{dry(b)}catch(e){return e.message}
+  try{viz.loadPreset(clone(b),0)}catch(e){return e.message}
+  myRunner=viz.renderer.presetEquationRunner;
+  const se=shaderErr(b);if(se)return se;
+  return ''}
+function showOrRevert(prev){const e=show();if(!e)return '';if(prev){cur.p=prev;show()}return e}
+function poke(k,v){cur.p.baseVals[k]=v;const r=runner();if(r)r.mdVS[k]=v;else show()}
+function pokeShape(i,k,v){cur.p.shapes[i].baseVals[k]=v;const r=runner();if(r&&r.mdVSShapes&&r.mdVSShapes[i]&&'enabled' in r.mdVSShapes[i])r.mdVSShapes[i][k]=v;else show()}
+function remember(){const now=JSON.stringify(cur.p);if(now===base)return;undo.push(base);base=now;if(undo.length>60)undo.shift();dirty=true;draft();status()}
+function back(){if(!undo.length)return false;cur.p=JSON.parse(undo.pop());base=JSON.stringify(cur.p);return true}
+let draftT=0;function draft(){clearTimeout(draftT);draftT=setTimeout(()=>{try{localStorage.setItem('vizMadeDraft',JSON.stringify(cur))}catch(e){}},600)}
+
+// ---------- start points ----------
+function blank(){return norm({baseVals:{decay:.93,gammaadj:2,warp:0,zoom:1,wave_mode:0,wave_a:.9,wave_scale:1,wave_smoothing:.6,wave_r:.4,wave_g:.8,wave_b:1,mv_a:0}})}
+function withShape(p,i,b,m){Object.assign(p.shapes[i].baseVals,{enabled:1},b);if(m)p.mk.s[i]=m;return p}
+const TPL={
+  blank:['Blank: just a wave',()=>blank()],
+  tunnel:['Spiral tunnel',()=>{const p=blank();Object.assign(p.baseVals,{decay:.965,zoom:1.04,rot:.02,warp:.3,wave_scale:1.6,wave_a:1,wave_thick:1,additivewave:1,wave_smoothing:.7,gammaadj:1.8,ob_size:.005,ob_a:.5,ob_r:.2,ob_g:.1,ob_b:.5,mkr_zoom:.06,mkr_rot:.05,mk_hue:.7});p.mk.r={zoom:'kick',rot:'sway'};p.mk.wc=1;return p}],
+  bass:['Bass waves',()=>{const p=blank();Object.assign(p.baseVals,{wave_mode:7,wave_thick:1,additivewave:1,wave_scale:1,wave_a:.9,decay:.94,zoom:.99,dy:-.006,sy:1.01,echo_alpha:.5,echo_orient:1,echo_zoom:1,wave_r:1,wave_g:.3,wave_b:.6,mkr_wave_scale:1.2,mkr_zoom:-.02});p.mk.r={wave_scale:'bass',zoom:'kick'};return p}],
+  kaleido:['Kaleido bloom',()=>{const p=blank();Object.assign(p.baseVals,{decay:.93,gammaadj:1.5,zoom:1.02,rot:.01,warp:.2,wave_a:0,echo_alpha:.5,echo_orient:3,echo_zoom:1,mkr_zoom:.03});p.mk.r={zoom:'kick'};
+    return withShape(p,0,{sides:6,rad:.06,num_inst:12,mks_ring:.25,mks_orbit:.3,mks_spin:1,additive:1,a:.45,a2:0,border_a:.5,mks_hue:.8,mks_pulse:.8},{ps:'kick',cyc:1})}],
+  rings:['Neon rings',()=>{const p=blank();Object.assign(p.baseVals,{decay:.9,zoom:1.06,warp:0,wave_a:0,gammaadj:2.4,mkr_zoom:.05});p.mk.r={zoom:'kick'};
+    withShape(p,0,{sides:100,rad:.25,a:0,a2:0,border_a:1,thickoutline:1,border_r:0,border_g:1,border_b:1,mks_pulse:1},{ps:'bass'});
+    return withShape(p,1,{sides:100,rad:.12,a:0,a2:0,border_a:1,thickoutline:1,border_r:1,border_g:0,border_b:1,mks_pulse:1.2},{ps:'snare'})}],
+  mirror:['Mirror tunnel',()=>{const p=blank();Object.assign(p.baseVals,{decay:.98,wave_mode:2,additivewave:1,wave_scale:1.4,wave_r:1,wave_g:.5,wave_b:.1,mk_hue:.5});p.mk.wc=1;
+    return withShape(p,0,{sides:4,rad:.48,textured:1,tex_zoom:.92,a:1,a2:1,r:1,g:1,b:1,r2:1,g2:1,b2:1,border_a:0,ang:.785,mks_spin:.15})}]};
+const rr=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+function hsv(h){const f=n=>{const k=(n+h*6)%6;return 1-Math.max(0,Math.min(k,4-k,1))};return [f(5),f(3),f(1)]}
+function random(){
+  const p=blank(),b=p.baseVals,[r,g,bl]=hsv(Math.random());
+  Object.assign(b,{zoom:rr(.96,1.06),rot:Math.random()<.6?rr(-.05,.05):0,warp:rr(0,1.8),warpscale:rr(.5,3),warpanimspeed:rr(.3,2),decay:rr(.9,.99),
+    wave_mode:Math.floor(Math.random()*8),wave_scale:rr(.6,2),wave_mystery:rr(-1,1),wave_r:r,wave_g:g,wave_b:bl,wave_thick:+(Math.random()<.5),additivewave:+(Math.random()<.5),gammaadj:rr(1.5,2.8)});
+  if(Math.random()<.3)Object.assign(b,{dx:rr(-.008,.008),dy:rr(-.008,.008)});
+  if(Math.random()<.35)Object.assign(b,{echo_alpha:rr(.3,.6),echo_orient:Math.floor(Math.random()*4),echo_zoom:rr(.9,1.3)});
+  if(Math.random()<.15)b[pick(['brighten','darken','solarize','invert'])]=1;
+  if(Math.random()<.5){p.mk.wc=1;b.mk_hue=rr(.2,1.2)}
+  if(Math.random()<.65){p.mk.r.zoom=pick(['bass','kick','vol']);b.mkr_zoom=rr(.02,.08)}
+  if(Math.random()<.4){p.mk.r.rot=pick(['sway','mid']);b.mkr_rot=rr(.02,.08)}
+  if(Math.random()<.5){p.mk.r.wave_scale=pick(['bass','kick','treb']);b.mkr_wave_scale=rr(.4,1.5)}
+  const ns=Math.random()<.35?0:Math.random()<.7?1:2;
+  for(let i=0;i<ns;i++){const [r1,g1,b1]=hsv(Math.random()),n=pick([1,1,3,6,8,12]);
+    withShape(p,i,{sides:pick([3,4,5,6,8,100]),rad:rr(.04,.2),num_inst:n,mks_ring:n>1?rr(.1,.35):rr(0,.2),mks_orbit:rr(-.6,.6),mks_spin:rr(-1.5,1.5),additive:+(Math.random()<.6),thickoutline:+(Math.random()<.5),
+      a:rr(.3,1),a2:rr(0,.5),border_a:rr(0,1),r:r1,g:g1,b:b1,r2:1-r1,g2:1-g1,b2:1-b1,mks_hue:rr(.2,1),mks_pulse:rr(.3,1.2)},{ps:pick(['none','bass','kick','snare']),cyc:+(Math.random()<.5)})}
+  return p}
+function nudge(){const b=cur.p.baseVals;for(const x of [...P.move,...P.wave,...P.trails.slice(0,3)]){if(x.mk||Math.random()>.35)continue;
+  const v=Math.min(x.max,Math.max(x.min,bv(x.k)+(Math.random()*2-1)*span(x)*.3));b[x.k]=x.st>=1?Math.round(v):v}}
+
+// ---------- MilkDrop-style code → the JavaScript the engine runs ----------
+function convertIf(s){let out='',i=0;const re=/\bif\s*\(/gi;let m;
+  while((m=re.exec(s))){out+=s.slice(i,m.index);let d=1,j=re.lastIndex,args=[],st=j;
+    for(;j<s.length&&d>0;j++){const c=s[j];if(c==='(')d++;else if(c===')'){d--;if(!d)break}else if(c===','&&d===1){args.push(s.slice(st,j));st=j+1}}
+    args.push(s.slice(st,j));
+    if(args.length!==3)throw new Error('if( ) needs 3 parts: if(test, value if true, value if false)');
+    out+='(('+convertIf(args[0].trim())+')?('+convertIf(args[1].trim())+'):('+convertIf(args[2].trim())+'))';i=j+1;re.lastIndex=i}
+  return out+s.slice(i)}
+const FN={sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',asin:'Math.asin',acos:'Math.acos',atan:'Math.atan',atan2:'Math.atan2',abs:'Math.abs',min:'Math.min',max:'Math.max',exp:'Math.exp',log:'Math.log',floor:'Math.floor',ceil:'Math.ceil',int:'Math.trunc'};
+function fromMilk(src){
+  if(!src.trim()||/\ba\.[a-z_]/i.test(src))return src; // already the engine's own form
+  let s=convertIf(src.replace(/\/\/[^\n]*/g,'')).replace(/\$pi\b/gi,'Math.PI').replace(/\$e\b/gi,'Math.E');
+  return s.replace(/Math\.[A-Za-z_]\w*|\b([A-Za-z_]\w*)\b(\s*\()?/g,(m,id,call)=>{if(!id)return m;
+    if(call)return (FN[id.toLowerCase()]||id.toLowerCase())+call;if(/^(var|true|false|Math)$/.test(id))return m;return 'a.'+id.toLowerCase()})}
+
+// ---------- panel ----------
+const SRCOPT=Object.entries(SRC).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+const unhex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function row(x,val,opts){ // one slider; o = the look's code moves it, so the slider adds on top
+  const o=opts&&opts.o,mn=o?-span(x):x.min,mx=o?span(x):x.max,lab=(o?'⚙ ':'')+x.l,tip=o?'This look\'s code moves '+x.l+'. Your slider adds on top.':(x.h||'');
+  const v=`<input type="range" class="v" min="${mn}" max="${mx}" step="${x.st}" value="${val}" aria-label="${esc(x.l)}"${x.r&&opts&&opts.r!==undefined?'':' style="grid-column:2/5"'}>`;
+  const re=x.r&&opts&&opts.r!==undefined?`<select class="s" aria-label="${esc(x.l)} reacts to">${SRCOPT}</select><input type="range" class="a" min="-1" max="1" step=".01" value="${opts.a}" aria-label="${esc(x.l)}: how much">`:'';
+  return `<div class="fxrow mkr" data-k="${x.k}"${o?' data-o="1"':''}><span title="${esc(tip)}">${esc(lab)}</span>${v}${re}</div>`}
+function togs(list,get,cs){return '<div class="stbtns">'+list.map(([k,l,c])=>`<button class="mkt${get(k)?' on':''}" data-t="${k}"${c&&cs?' title="Needs the plain colour shader"':''}>${l}</button>`).join('')+'</div>'}
+function colour(id,l,rgb){return `<label class="mkc">${l} <input type="color" data-c="${id}" value="${hex(...rgb)}"></label>`}
+function body(){
+  const p=cur.p,b=$('mkbody');let h='';
+  const csNote=p.comp.trim()?'<p class="small2 mkwarn">This look has its own colour shader, so the settings marked ✳ do nothing. <button id="mkplaincomp">Use the plain colour shader</button></p>':'';
+  const rows=list=>list.map(x=>{const o=!x.mk&&codeSets(p,x.k);const val=o?bv('mko_'+x.k):bv(x.k);const opt={o};
+    if(x.r){opt.r=p.mk.r[x.k]||'none';opt.a=num(bv('mkr_'+x.k)/span(x))}
+    let r=row(x,val,opt);if(x.cs&&p.comp.trim())r=r.replace('<span title="','<span class="dim" title="✳ ');return r}).join('');
+  if(tab==='move')h='<div class="stsec">Movement<span class="small2">amount · reacts to · how much</span></div>'+rows(P.move);
+  else if(tab==='trails')h=csNote+'<div class="stsec">Trails and colour<span class="small2">amount · reacts to · how much</span></div>'+rows(P.trails.slice(0,5))+
+    '<div class="stbtns"><span class="small2">Echo flip</span>'+['Same','Flip ←→','Flip ↑↓','Both'].map((l,i)=>`<button class="mkeo${bv('echo_orient')===i?' on':''}" data-eo="${i}">${l}</button>`).join('')+'</div>'+
+    togs(TOG.trails,k=>bv(k),p.comp.trim())+'<div class="stsec">Borders</div>'+rows(P.trails.slice(5,9))+
+    '<div class="stbtns">'+colour('ob','Outer',[bv('ob_r'),bv('ob_g'),bv('ob_b')])+colour('ib','Inner',[bv('ib_r'),bv('ib_g'),bv('ib_b')])+'</div>'+
+    '<div class="stsec">Grid dots</div>'+rows(P.trails.slice(9))+'<div class="stbtns">'+colour('mv','Dot colour',[bv('mv_r'),bv('mv_g'),bv('mv_b')])+'</div>';
+  else if(tab==='wave')h='<div class="stsec">Wave style</div><div class="stbtns">'+MODES.map((l,i)=>`<button class="mkwm${(bv('wave_mode')%8)===i?' on':''}" data-wm="${i}">${l}</button>`).join('')+'</div>'+
+    '<div class="stsec">The music wave<span class="small2">amount · reacts to · how much</span></div>'+rows(P.wave)+
+    '<div class="stbtns">'+colour('wave','Colour',[bv('wave_r'),bv('wave_g'),bv('wave_b')])+`<button class="mkt${p.mk.wc?' on':''}" data-t="mk:wc">Colour cycle</button></div>`+togs(TOG.wave,k=>bv(k));
+  else if(tab==='shapes'){const s=p.shapes[si].baseVals,m=p.mk.s[si]||{};
+    h='<div class="stbtns">'+[0,1,2,3].map(i=>`<button class="mksi${i===si?' on':''}" data-si="${i}">Shape ${i+1}${p.shapes[i].baseVals.enabled?' ●':''}</button>`).join('')+'</div>'+
+      `<div class="stbtns"><button id="mkson" class="${s.enabled?'on':''}">${s.enabled?'✓ Shape '+(si+1)+' is on · tap to turn off':'Turn shape '+(si+1)+' on'}</button></div>`;
+    if(s.enabled){h+=P.shape.map(x=>row(x,sv(si,x.k))).join('')+
+      `<div class="fxrow" style="grid-template-columns:88px 1fr"><span>Pulse with</span><select id="mkps" aria-label="Shape pulses with">${SRCOPT}</select></div>`+
+      '<div class="stbtns">'+colour('s:r','Middle',[sv(si,'r'),sv(si,'g'),sv(si,'b')])+colour('s:r2','Edge',[sv(si,'r2'),sv(si,'g2'),sv(si,'b2')])+colour('s:border_r','Outline',[sv(si,'border_r'),sv(si,'border_g'),sv(si,'border_b')])+'</div>'+
+      togs(TOG.shape,k=>sv(si,k)).replace('</div>',`<button class="mkt${m.cyc?' on':''}" data-t="mks:cyc">Colour cycle</button></div>`)}
+    if(p.shapes[si].frame_eqs_str.trim())h+='<p class="small2">This shape also has its own code (Code tab). Its code can override these sliders.</p>'}
+  else if(tab==='code'){const c=codeKey,isS=/^s\d$/.test(c),isG=c==='warp'||c==='comp',txt=isS?p.shapes[+c[1]].frame_eqs_str:p[c];
+    h='<div class="strow"><select id="mkcode" aria-label="Which code">'+CODE.map(([k,l])=>`<option value="${k}"${k===c?' selected':''}>${l}</option>`).join('')+'</select></div>'+
+      (isG?'<div class="strow"><select id="mksnip" aria-label="Shader starters"><option value="">Swap in a starter shader…</option>'+Object.keys(SNIP[c]).map(n=>`<option>${esc(n)}</option>`).join('')+'</select></div>':'')+
+      `<textarea id="mktxt" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code">${esc(txt)}</textarea>`+
+      '<div class="stbtns"><button id="mkrun" class="primary">▶ Run code</button><button id="mkrevert">↺ Back to how it was</button></div><div id="mkerr" class="small2"></div>'+
+      '<details class="mkhelp"><summary>Cheat sheet</summary>'+(isG?
+       '<p><b>Shaders</b> run on the graphics card for every pixel. Write between <code>shader_body {</code> and <code>}</code>.</p><p><code>ret</code> = the colour you output (red, green, blue). <code>uv</code> = where this pixel is (0 to 1). <code>texture(sampler_main, uv).rgb</code> = the last frame at that spot. Also: <code>time</code>, <code>bass</code>, <code>mid</code>, <code>treb</code>, <code>rad</code> (distance from the middle), <code>ang</code>, <code>q1</code>…<code>q32</code> (set in motion code), <code>texsize.zw</code> (one pixel). In the warp shader, copy <code>uv</code> before you change it: <code>vec2 p = uv;</code></p><p>The warp shader makes the next frame from the last one (trails). The colour shader only changes what you see.</p>':
+       '<p>Each line sets a value, once per frame. You can write it MilkDrop style:</p><pre>zoom = 1 + 0.05*bass;\nrot = 0.02*sin(time);\nwave_r = 0.5 + 0.5*sin(time);</pre><p>or the engine\'s own style with <code>a.</code> in front: <code>a.zoom = 1 + 0.05*a.bass;</code></p><p><b>You can read:</b> bass, mid, treb (1 = normal, 2 = loud), bass_att (smoother), time (seconds), frame, fps. <b>You can set:</b> zoom, rot, warp, dx, dy, sx, sy, cx, cy, decay, wave_r, wave_g, wave_b, wave_a, wave_x, wave_y, wave_mode, wave_mystery, ob_size, ob_r… and q1 to q32 to pass numbers to the shaders. Shape code can set x, y, rad, ang, r, g, b, a, sides, and reads <code>instance</code> (which copy).</p><p>Functions: sin, cos, tan, abs, min, max, sqrt, sqr, pow, exp, log, rand(n), above(a,b), below(a,b), if(test, yes, no).</p>')+
+      '<p class="small2">"Reacts to" settings add their own lines after your code, so you won\'t see them here.</p></details>'}
+  b.innerHTML=h;
+  for(const r of b.querySelectorAll('.mkr[data-k]')){const s=r.querySelector('.s');if(s)s.value=cur.p.mk.r[r.dataset.k]||'none'}
+  const ps=$('mkps');if(ps)ps.value=(cur.p.mk.s[si]||{}).ps||'none';
+  for(const t of document.querySelectorAll('#mktabs button'))t.classList.toggle('on',t.dataset.tab===tab)}
+function status(){
+  if(!cur){$('mkst').textContent='Pick a start point below.';return}
+  $('mkst').innerHTML=`Editing <b>${esc(cur.name||cur.from||'a new look')}</b>${dirty?' <span class="mkdirty">● not saved</span>':''}`;
+  if(!$('mkname').value&&cur.name)$('mkname').value=cur.name;
+  $('mkundo').disabled=!undo.length}
+function mine(){const s=$('mkmine'),ns=Object.keys(made).sort();
+  s.innerHTML='<option value="">My looks ('+ns.length+')…</option>'+ns.map(n=>`<option value="${esc(n)}">${esc(n.replace(/^Mine - /,''))}</option>`).join('')}
+const LAB={};for(const l of Object.values(P))for(const x of l)LAB[x.k]=x.l;
+function val(k,v){$('mkval').textContent=(LAB[k]||k)+' = '+(+v).toFixed(Math.abs(v)<.1&&v!==0?4:3)}
+
+function start(p,from,name){cur={p:norm(p),from:from||'',name:name||''};base=JSON.stringify(cur.p);undo=[];dirty=!name;$('mkname').value=(name||'').replace(/^Mine - /,'');
+  const e=show();body();status();if(dirty)draft();if(e)err(e);return e}
+function grab(){if(!viz||!names.length)return;const n=names[idx];
+  if(made[n])return start(made[n],n,n);
+  start(presets[n],n,'');dirty=false;status()}
+function err(m){const e=$('mkerr');if(e){e.textContent=m;e.classList.toggle('bad',!!m)}if(m&&tab!=='code')toast(m.split('\n')[0])}
+
+// ---------- events ----------
+function onInput(e){const t=e.target,r=t.closest('.mkr');if(!r||!cur)return;const k=r.dataset.k;
+  if(tab==='shapes'){if(t.classList.contains('v')){pokeShape(si,k,+t.value);val(k,t.value)}return}
+  const x=[...P.move,...P.trails,...P.wave].find(q=>q.k===k);
+  if(t.classList.contains('v')){if(r.dataset.o)poke('mko_'+k,+t.value);else poke(k,+t.value);val(k,t.value)}
+  else if(t.classList.contains('a')){poke('mkr_'+k,+t.value*span(x));
+    if(+t.value!==0&&(cur.p.mk.r[k]||'none')==='none'){cur.p.mk.r[k]=k==='rot'?'sway':'bass';r.querySelector('.s').value=cur.p.mk.r[k];show()}}}
+function onChange(e){const t=e.target;if(!cur)return;
+  if(t.matches('.mkr .s')){const k=t.closest('.mkr').dataset.k,x=[...P.move,...P.trails,...P.wave].find(q=>q.k===k);cur.p.mk.r[k]=t.value;
+    if(t.value!=='none'&&!bv('mkr_'+k)){cur.p.baseVals['mkr_'+k]=span(x)*.4;t.closest('.mkr').querySelector('.a').value=.4}show();remember()}
+  else if(t.matches('.mkr .v,.mkr .a')){if(tab==='shapes'&&t.closest('.mkr').dataset.k==='num_inst')show();remember()}
+  else if(t.dataset.c){const [r,g,b]=unhex(t.value),c=t.dataset.c;
+    if(c.startsWith('s:')){const k=c.slice(2),ks=k==='r'?['r','g','b']:k==='r2'?['r2','g2','b2']:['border_r','border_g','border_b'];ks.forEach((q,i)=>pokeShape(si,q,[r,g,b][i]))}
+    else{const ks=c==='wave'?['wave_r','wave_g','wave_b']:[c+'_r',c+'_g',c+'_b'];ks.forEach((q,i)=>poke(q,[r,g,b][i]))}
+    if(c==='wave'&&cur.p.mk.wc){cur.p.mk.wc=0;show();body()}remember()}
+  else if(t.id==='mkps'){cur.p.mk.s[si]=Object.assign(cur.p.mk.s[si]||{},{ps:t.value});if(t.value!=='none'&&!sv(si,'mks_pulse'))cur.p.shapes[si].baseVals.mks_pulse=.8;show();remember();body()}
+  else if(t.id==='mkcode'){codeKey=t.value;body()}
+  else if(t.id==='mksnip'&&t.value){$('mktxt').value=SNIP[codeKey][t.value];t.value='';run()}}
+function onClick(e){const t=e.target.closest('button');if(!t||!cur)return;
+  if(t.dataset.t){const k=t.dataset.t;
+    if(k==='mk:wc'){cur.p.mk.wc=cur.p.mk.wc?0:1;if(cur.p.mk.wc&&!bv('mk_hue'))cur.p.baseVals.mk_hue=.6;show()}
+    else if(k==='mks:cyc'){const m=cur.p.mk.s[si]=cur.p.mk.s[si]||{};m.cyc=m.cyc?0:1;if(m.cyc&&!sv(si,'mks_hue'))cur.p.shapes[si].baseVals.mks_hue=.6;show()}
+    else if(tab==='shapes'){cur.p.shapes[si].baseVals[k]=sv(si,k)?0:1;show()}
+    else poke(k,bv(k)?0:1);
+    remember();body()}
+  else if(t.dataset.wm){poke('wave_mode',+t.dataset.wm);remember();body()}
+  else if(t.dataset.eo){poke('echo_orient',+t.dataset.eo);remember();body()}
+  else if(t.dataset.si){si=+t.dataset.si;body()}
+  else if(t.id==='mkson'){const s=cur.p.shapes[si].baseVals;s.enabled=s.enabled?0:1;
+    if(s.enabled&&s.rad===undefined)Object.assign(s,{sides:6,rad:.15,a:.8,a2:.2,additive:1,border_a:.5,r:1,g:.3,b:.7,r2:.2,g2:.6,b2:1});show();remember();body()}
+  else if(t.id==='mkplaincomp'){cur.p.comp='';show();remember();body()}
+  else if(t.id==='mkrun')run();
+  else if(t.id==='mkrevert'){const u=undo.length?undo[undo.length-1]:null;body();if(u)err('')}}
+function run(){const c=codeKey,txt=$('mktxt').value,prev=clone(cur.p);let v=txt;
+  if(!(c==='warp'||c==='comp')){try{v=fromMilk(txt)}catch(e){err(e.message);return}}
+  if(/^s\d$/.test(c)){const i=+c[1];cur.p.shapes[i].frame_eqs_str=v;if(v.trim()&&!cur.p.shapes[i].baseVals.enabled){cur.p.shapes[i].baseVals.enabled=1}}else cur.p[c]=v;
+  const e=showOrRevert(prev);
+  if(e){err('⚠ '+e+'\nNothing changed on screen. Fix it and press Run again.');return}
+  remember();err('');
+  if(v!==txt){$('mktxt').value=v;$('mkerr').textContent='✓ Running. Converted from MilkDrop style.'}else $('mkerr').textContent='✓ Running.'}
+
+function save(){if(!cur)return;let n=$('mkname').value.trim().slice(0,40);if(!n){$('mkname').focus();toast('Type a name for your look first');return}
+  n='Mine - '+n;const p=clone(cur.p);p.mk.made=Date.now();
+  const before=JSON.stringify(made);made[n]=p;
+  try{localStorage.setItem('vizMade',JSON.stringify(made))}catch(e){made=JSON.parse(before);toast('Storage is full — export and delete some looks');return}
+  cur.name=n;dirty=false;add(n,p);
+  const i=names.indexOf(n);if(i>=0){load(i,0);myRunner=viz.renderer.presetEquationRunner}
+  try{localStorage.removeItem('vizMadeDraft')}catch(e){}
+  mine();status();toast('💾 Saved "'+n.replace(/^Mine - /,'')+'". It now plays in the mix.')}
+function add(n,p){presets[n]=buildFrom(norm(p));if(!allNames.includes(n))allNames.push(n);
+  if(!names.includes(n)&&!(typeof favsOnly!=='undefined'&&favsOnly))names.push(n);
+  if(typeof scores!=='undefined'&&(scores[n]||0)<2){scores[n]=2}}
+function remove(n){delete made[n];try{localStorage.setItem('vizMade',JSON.stringify(made))}catch(e){}
+  delete presets[n];for(const a of [allNames,names]){const i=a.indexOf(n);if(i>=0){a.splice(i,1);if(a===names&&i<idx)idx--}}if(idx>=names.length)idx=0;mine()}
+function exportAll(){const n=$('mkmine').value,out={type:'decks-night-looks',version:1,looks:n?{[n]:made[n]}:made};
+  if(!Object.keys(out.looks).length){toast('Save a look first');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.download=(n?n.replace(/^Mine - /,''):'my-looks')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function importFile(f){try{const j=JSON.parse(await f.text());let looks={};
+    if(j&&j.looks)looks=j.looks;else if(j&&j.baseVals)looks={['Mine - '+f.name.replace(/\.json$/i,'').slice(0,40)]:j}; // a single butterchurn preset
+    else throw new Error('not a looks file');
+    let c=0;for(const [n0,p] of Object.entries(looks)){if(!p||typeof p!=='object'||!p.baseVals)continue;const n=n0.startsWith('Mine - ')?n0:'Mine - '+n0;
+      try{dry(buildFrom(norm(p)))}catch(e){toast('Skipped "'+n0+'": '+e.message);continue}made[n]=norm(p);add(n,made[n]);c++}
+    localStorage.setItem('vizMade',JSON.stringify(made));mine();toast('Imported '+c+' look'+(c===1?'':'s'))}
+  catch(e){toast('Could not import: '+e.message)}}
+
+function ui(){
+  const pan=$('mk');
+  pan.addEventListener('input',onInput);pan.addEventListener('change',onChange);pan.addEventListener('click',onClick);
+  pan.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);return}
+    if(e.target.id==='mktxt'){if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,'  ')}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}}
+    e.stopPropagation()}); // typing and arrow keys here don't drive the show
+  $('mkclose').onclick=()=>toggle(false);
+  $('mktabs').onclick=e=>{const b=e.target.closest('button');if(b&&cur){tab=b.dataset.tab;body()}};
+  $('mkgrab').onclick=()=>{grab();toast('Editing the look that was playing')};
+  $('mkrnd').onclick=()=>{start(random(),'',''); $('mkst').innerHTML+=' · <span class="small2">random</span>'};
+  $('mknudge').onclick=()=>{if(!cur)return;nudge();show();remember();body()};
+  $('mkundo').onclick=()=>{if(!back())return;show();body();status()};
+  $('mktpl').onchange=e=>{const t=TPL[e.target.value];e.target.value='';if(t)start(t[1](),t[0],'')};
+  $('mksave').onclick=save;$('mkname').onkeydown=e=>{if(e.key==='Enter')save()};
+  $('mkmine').onchange=e=>{const n=e.target.value;if(n&&made[n]){start(made[n],n,n);tab='move';body()}};
+  $('mkplay').onclick=()=>{const n=$('mkmine').value||(cur&&cur.name);if(!n||!made[n]){toast('Pick one of your looks first');return}if(names.indexOf(n)<0)add(n,made[n]);const i=names.indexOf(n);if(i>=0)load(i,1);else viz.loadPreset(clone(presets[n]),1);myRunner=null};
+  $('mkdel').onclick=()=>{const n=$('mkmine').value;if(!n){toast('Pick one of your looks first');return}if(!confirm('Delete "'+n.replace(/^Mine - /,'')+'"?'))return;remove(n);if(cur&&cur.name===n){cur.name='';dirty=true;status()}toast('Deleted')};
+  $('mkexp').onclick=exportAll;$('mkimp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)};
+  mine()}
+let wired=false;
+function toggle(v=!shown){if(!viz)return;
+  if(v&&!wired){wired=true;ui()}
+  shown=v;
+  if(shown){if(typeof ST!=='undefined'&&ST.shown)ST.toggle();if(typeof AI!=='undefined')AI.close();
+    autoWas=auto;if(auto){auto=false;$('auto').textContent='off'}
+    if(!cur){let d=null;try{d=JSON.parse(localStorage.getItem('vizMadeDraft')||'null')}catch(e){}
+      if(d&&d.p){cur={p:norm(d.p),from:d.from||'',name:d.name||''};base=JSON.stringify(cur.p);undo=[];dirty=true;$('mkname').value=(cur.name||'').replace(/^Mine - /,'');show();toast('Back to your last edit')}
+      else grab()}
+    else if(!runner())show();
+    body();status()}
+  else{if(autoWas){auto=true;$('auto').textContent='on'}autoWas=null;if(dirty)toast('Your edit is kept. Press X or "Make" to carry on.')}
+  $('mk').classList.toggle('hide',!shown);$('mkbtn')&&$('mkbtn').classList.toggle('on',shown);
+  document.body.classList.toggle('stopen',shown||(typeof ST!=='undefined'&&ST.shown)||!$('ai').classList.contains('hide'))}
+function frame(now){
+  if(typeof E==='undefined')return;
+  MKA.bass=Math.min(1,E.low||0);MKA.mid=Math.min(1,E.mid||0);MKA.treb=Math.min(1,E.high||0);MKA.vol=(MKA.bass+MKA.mid+MKA.treb)/3;
+  MKA.kick=Math.min(1,Math.max(0,pulse||0));if(lastSnare!==seenSn){seenSn=lastSnare;MKA.snare=1}else MKA.snare*=.88;MKA.build=buildP||0}
+// a look's code crashed while drawing: go back to the last good version, or skip the look
+function renderError(e){console.error('Look',e);const now=performance.now();if(now-errT>2000)errN=0;errT=now;errN++;
+  const msg=String(e&&e.message||e).slice(0,120);
+  if(runner()&&errN<4&&back()){show();if(shown)body();toast('⚠ Your change broke the look ('+msg+'). Went back one step.')}
+  else{myRunner=null;toast('⚠ That look hit an error ('+msg+'). Skipping it.');nextLook(0)}}
+function inject(){for(const [n,p] of Object.entries(made)){try{presets[n]=buildFrom(norm(p))}catch(e){}}
+  if(typeof scores!=='undefined')for(const n of Object.keys(made))if((scores[n]||0)<2)scores[n]=2}
+{const sb=$('stmk');if(sb)sb.onclick=()=>toggle(true)}
+return{toggle,close:()=>{if(shown)toggle(false)},frame,inject,renderError,get shown(){return shown},
+  dbg:()=>({shown,tab,si,codeKey,dirty,undo:undo.length,cur:cur&&clone(cur),made:Object.keys(made),live:!!runner(),built:cur&&buildFrom(cur.p)}),
+  _:{fromMilk,buildFrom,norm,random,TPL,SNIP,dry,show,start:(p,f,n)=>start(p,f,n),err:()=>$('mkerr')&&$('mkerr').textContent}};
+})();
+
 </script>
 <script id="ai-js">
 // ===== AI visuals: live AI pictures to the vibe of the music (fal.ai) =====
@@ -1197,7 +1596,7 @@ function build(){
   $('aiworld').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)toggle(false)});
   built=true;ui()}
-function toggle(v=!shown){if(!viz)return;shown=v;if(shown&&ST.shown)ST.toggle();$('ai').classList.toggle('hide',!shown);document.body.classList.toggle('stopen',shown||ST.shown);if(shown){ui();modelUI()}}
+function toggle(v=!shown){if(!viz)return;shown=v;if(shown&&ST.shown)ST.toggle();if(shown&&typeof MK!=='undefined')MK.close();$('ai').classList.toggle('hide',!shown);document.body.classList.toggle('stopen',shown||ST.shown);if(shown){ui();modelUI()}}
 build();
 return{frame,state,toggle,next,heard,feedback,stop,run:()=>on?stop():start(),close:()=>{if(shown)toggle(false)},get on(){return on},
   dbg:()=>({engine:cfg.engine,le:LE.st,lepr:LE.pr,gpu:LE.gpu,M:{...M},bpm:period?Math.round(60000/period):0,on,hold,busy,ready:ready.length,dropPic:!!dropPic,made,spent,lat,beatN,nextSwap,note,lastPrompt,cs,shown:slots.map(s=>!!s.img),cfg:{...cfg}})};
